@@ -60,6 +60,23 @@ int main(void)
         &Task_Light_Sensor_Handle
     );
 
+    xTaskCreate
+    (   Task_Accelerometer_Timer,
+        "Task_Accelerometer_Timer",
+        configMINIMAL_STACK_SIZE,
+        NULL,
+        2,
+        &Task_Accelerometer_Timer_Handle
+    );
+
+    xTaskCreate
+    (   Task_Accelerometer_Bottom_Half,
+        "Task_Accelerometer",
+        configMINIMAL_STACK_SIZE,
+        NULL,
+        3,
+        &Task_Accelerometer_Handle
+    );
 
     /* Start the FreeRTOS scheduler */
     vTaskStartScheduler();
