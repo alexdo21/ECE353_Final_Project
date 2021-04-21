@@ -42,11 +42,8 @@ int main(void)
 {
     WDT_A->CTL = WDT_A_CTL_PW | WDT_A_CTL_HOLD;     // stop watchdog timer
 
-<<<<<<< HEAD
     Task_Accelerometer_Init();
 
-=======
->>>>>>> 0ec8af2bce482f476c14ac114bf9acbeebba7433
     xTaskCreate(
         Task_Light_Sensor,
         "Task_Light_Sensor",
