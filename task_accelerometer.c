@@ -41,10 +41,10 @@ void Task_Accelerometer_Init(void)
 
     // Associate the Y direction analog signal with MEM[1]
     // Indicate this is the end of a sequence.
-    ADC14->MCTL[1] |= ADC14_MCTLN_INCH_13 | ADC14_MCTLN_EOS;
+    ADC14->MCTL[1] |= ADC14_MCTLN_INCH_13;
 
     // Associate the X direction analog signal with MEM[2]
-    ADC14->MCTL[2] |= ADC14_MCTLN_INCH_11;
+    ADC14->MCTL[2] |= ADC14_MCTLN_INCH_11 | ADC14_MCTLN_EOS;
 
     // Enable interrupts AFTER a value is written into MEM[2].
     ADC14->IER0 |= ADC14_IER0_IE2 ;
@@ -73,6 +73,7 @@ void Task_Accelerometer_Timer(void *pvParameters)
 void Task_Accelerometer_Bottom_Half(void *pvParameters)
 {
     while (1) {
+        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
     }
 }
@@ -82,12 +83,12 @@ void ADC14_IRQHandler(void)
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
 
     // get value from ADC14 MEM reg
-    BOARD_X_DIR = ADC14->MEM[0];
-    BOARD_Y_DIR = ADC14->MEM[1];
-    BOARD_Z_DIR = ADC14->MEM[2];
+    BOARD_X_DIR = ADC14->MEM[0]; // tilt left/right
+    BOARD_Y_DIR = ADC14->MEM[1]; // tilt forward/backward
+    BOARD_Z_DIR = ADC14->MEM[2]; // right side up and upside down
 
     // Send a task notification to Task_Joystick_Bottom_Half
-    vTaskNotifyGiveFromISR(Task_Joystick_Handle, &xHigherPriorityTaskWoken);
+    vTaskNotifyGiveFromISR(Task_Accelerometer_Handle, &xHigherPriorityTaskWoken);
     portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
 }
 
