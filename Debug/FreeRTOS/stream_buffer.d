@@ -14,7 +14,7 @@ FreeRTOS/stream_buffer.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.L
 FreeRTOS/stream_buffer.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/string.h
 FreeRTOS/stream_buffer.obj: C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/FreeRTOS.h
 FreeRTOS/stream_buffer.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stddef.h
-FreeRTOS/stream_buffer.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/FreeRTOS-base/FreeRTOSConfig.h
+FreeRTOS/stream_buffer.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/FreeRTOSConfig.h
 FreeRTOS/stream_buffer.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stdlib.h
 FreeRTOS/stream_buffer.obj: C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/projdefs.h
 FreeRTOS/stream_buffer.obj: C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/portable.h
@@ -39,7 +39,7 @@ C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/sys/_stdint.h:
 C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/string.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/FreeRTOS.h: 
 C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stddef.h: 
-C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/FreeRTOS-base/FreeRTOSConfig.h: 
+C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/FreeRTOSConfig.h: 
 C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stdlib.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/projdefs.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/portable.h: 

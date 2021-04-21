@@ -11,9 +11,14 @@ GEN_CMDS__FLAG :=
 
 ORDERED_OBJS += \
 "./heap_4.obj" \
+"./i2c.obj" \
+"./lcd.obj" \
 "./main.obj" \
+"./opt3001.obj" \
 "./startup_msp432p401r_ccs.obj" \
 "./system_msp432p401r.obj" \
+"./task_accelerometer.obj" \
+"./task_light_sensor.obj" \
 "./FreeRTOS/croutine.obj" \
 "./FreeRTOS/event_groups.obj" \
 "./FreeRTOS/list.obj" \
@@ -170,8 +175,8 @@ ECE353_Final_Project.hex: $(EXE_OUTPUTS)
 # Other Targets
 clean:
 	-$(RM) $(BIN_OUTPUTS__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "heap_4.obj" "main.obj" "startup_msp432p401r_ccs.obj" "system_msp432p401r.obj" "FreeRTOS\croutine.obj" "FreeRTOS\event_groups.obj" "FreeRTOS\list.obj" "FreeRTOS\queue.obj" "FreeRTOS\stream_buffer.obj" "FreeRTOS\tasks.obj" "FreeRTOS\timers.obj" "FreeRTOS\portable\port.obj" "FreeRTOS\portable\portasm.obj" 
-	-$(RM) "heap_4.d" "main.d" "startup_msp432p401r_ccs.d" "system_msp432p401r.d" "FreeRTOS\croutine.d" "FreeRTOS\event_groups.d" "FreeRTOS\list.d" "FreeRTOS\queue.d" "FreeRTOS\stream_buffer.d" "FreeRTOS\tasks.d" "FreeRTOS\timers.d" "FreeRTOS\portable\port.d" 
+	-$(RM) "heap_4.obj" "i2c.obj" "lcd.obj" "main.obj" "opt3001.obj" "startup_msp432p401r_ccs.obj" "system_msp432p401r.obj" "task_accelerometer.obj" "task_light_sensor.obj" "FreeRTOS\croutine.obj" "FreeRTOS\event_groups.obj" "FreeRTOS\list.obj" "FreeRTOS\queue.obj" "FreeRTOS\stream_buffer.obj" "FreeRTOS\tasks.obj" "FreeRTOS\timers.obj" "FreeRTOS\portable\port.obj" "FreeRTOS\portable\portasm.obj" 
+	-$(RM) "heap_4.d" "i2c.d" "lcd.d" "main.d" "opt3001.d" "startup_msp432p401r_ccs.d" "system_msp432p401r.d" "task_accelerometer.d" "task_light_sensor.d" "FreeRTOS\croutine.d" "FreeRTOS\event_groups.d" "FreeRTOS\list.d" "FreeRTOS\queue.d" "FreeRTOS\stream_buffer.d" "FreeRTOS\tasks.d" "FreeRTOS\timers.d" "FreeRTOS\portable\port.d" 
 	-$(RM) "FreeRTOS\portable\portasm.d" 
 	-@echo 'Finished clean'
 	-@echo ' '
