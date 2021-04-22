@@ -19,7 +19,7 @@ float ema(float newVal, float oldAvg) {
 
 void Task_Light_Sensor_Init(void) {
     // Initialize light sensor data queue
-    // Queue_Space_Ship = xQueueCreate(QUEUE_LENGTH, sizeof(Msg_Light_Sensor));
+    Queue_Light_Sensor = xQueueCreate(QUEUE_LENGTH, sizeof(Msg_Light_Sensor));
 
     // Initialize light sensor and i2c
     i2c_init();

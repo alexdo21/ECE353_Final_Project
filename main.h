@@ -25,6 +25,7 @@
 /* ECE353 Includes */
 #include "task_light_sensor.h"
 #include <task_accelerometer.h>
+#include "task_sound.h"
 #include <i2c.h>
 #include <lcd.h>
 

@@ -33,7 +33,15 @@
 /*
  *  ======== main_freertos.c ========
  */
-#include <main.h>
+#include "msp.h"
+#include "msp432p401r.h"
+#include <stdint.h>
+#include <stdio.h>
+#include "main.h"
+
+/* RTOS header files */
+#include <FreeRTOS.h>
+#include <task.h>
 
 /*
  *  ======== main ========
@@ -42,7 +50,9 @@ int main(void)
 {
     WDT_A->CTL = WDT_A_CTL_PW | WDT_A_CTL_HOLD;     // stop watchdog timer
 
+    Task_Light_Sensor_Init();
     Task_Accelerometer_Init();
+    Task_Sound_Init();
 
     xTaskCreate(
         Task_Light_Sensor,
@@ -69,6 +79,15 @@ int main(void)
         NULL,
         3,
         &Task_Accelerometer_Handle
+    );
+
+    xTaskCreate(
+        Task_Sound,
+        "Task_Sound",
+        configMINIMAL_STACK_SIZE,
+        NULL,
+        3,
+        &Task_Sound_Handle
     );
 
     /* Start the FreeRTOS scheduler */
