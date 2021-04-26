@@ -33,15 +33,17 @@
 /*
  *  ======== main_freertos.c ========
  */
-#include "msp.h"
-#include "msp432p401r.h"
-#include <stdint.h>
-#include <stdio.h>
-#include "main.h"
+//#include "msp.h"
+//#include "msp432p401r.h"
+//#include <stdint.h>
+//#include <stdio.h>
+//#include "main.h"
+//
+///* RTOS header files */
+//#include <FreeRTOS.h>
+//#include <task.h>
 
-/* RTOS header files */
-#include <FreeRTOS.h>
-#include <task.h>
+#include "main.h"
 
 /*
  *  ======== main ========
@@ -53,6 +55,18 @@ int main(void)
     Task_Light_Sensor_Init();
     Task_Accelerometer_Init();
     Task_Sound_Init();
+    Task_Brick_Breaker_Init();
+
+    __enable_irq();
+
+    xTaskCreate(
+        Task_Brick_Breaker,
+        "Task_Brick_Breaker",
+        configMINIMAL_STACK_SIZE,
+        NULL,
+        1,
+        &Task_Brick_Breaker_Handle
+    );
 
     xTaskCreate(
         Task_Light_Sensor,
