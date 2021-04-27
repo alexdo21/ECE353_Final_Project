@@ -10,15 +10,22 @@ GEN_OPTS__FLAG :=
 GEN_CMDS__FLAG := 
 
 ORDERED_OBJS += \
+"./color_palettes.obj" \
 "./heap_4.obj" \
 "./i2c.obj" \
 "./lcd.obj" \
+"./levels.obj" \
 "./main.obj" \
 "./opt3001.obj" \
+"./paddle.obj" \
+"./sound.obj" \
 "./startup_msp432p401r_ccs.obj" \
 "./system_msp432p401r.obj" \
 "./task_accelerometer.obj" \
+"./task_brick_breaker.obj" \
 "./task_light_sensor.obj" \
+"./task_sound.obj" \
+"./tiles.obj" \
 "./FreeRTOS/croutine.obj" \
 "./FreeRTOS/event_groups.obj" \
 "./FreeRTOS/list.obj" \
@@ -175,8 +182,8 @@ ECE353_Final_Project.hex: $(EXE_OUTPUTS)
 # Other Targets
 clean:
 	-$(RM) $(BIN_OUTPUTS__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "heap_4.obj" "i2c.obj" "lcd.obj" "main.obj" "opt3001.obj" "startup_msp432p401r_ccs.obj" "system_msp432p401r.obj" "task_accelerometer.obj" "task_light_sensor.obj" "FreeRTOS\croutine.obj" "FreeRTOS\event_groups.obj" "FreeRTOS\list.obj" "FreeRTOS\queue.obj" "FreeRTOS\stream_buffer.obj" "FreeRTOS\tasks.obj" "FreeRTOS\timers.obj" "FreeRTOS\portable\port.obj" "FreeRTOS\portable\portasm.obj" 
-	-$(RM) "heap_4.d" "i2c.d" "lcd.d" "main.d" "opt3001.d" "startup_msp432p401r_ccs.d" "system_msp432p401r.d" "task_accelerometer.d" "task_light_sensor.d" "FreeRTOS\croutine.d" "FreeRTOS\event_groups.d" "FreeRTOS\list.d" "FreeRTOS\queue.d" "FreeRTOS\stream_buffer.d" "FreeRTOS\tasks.d" "FreeRTOS\timers.d" "FreeRTOS\portable\port.d" 
+	-$(RM) "color_palettes.obj" "heap_4.obj" "i2c.obj" "lcd.obj" "levels.obj" "main.obj" "opt3001.obj" "paddle.obj" "sound.obj" "startup_msp432p401r_ccs.obj" "system_msp432p401r.obj" "task_accelerometer.obj" "task_brick_breaker.obj" "task_light_sensor.obj" "task_sound.obj" "tiles.obj" "FreeRTOS\croutine.obj" "FreeRTOS\event_groups.obj" "FreeRTOS\list.obj" "FreeRTOS\queue.obj" "FreeRTOS\stream_buffer.obj" "FreeRTOS\tasks.obj" "FreeRTOS\timers.obj" "FreeRTOS\portable\port.obj" "FreeRTOS\portable\portasm.obj" 
+	-$(RM) "color_palettes.d" "heap_4.d" "i2c.d" "lcd.d" "levels.d" "main.d" "opt3001.d" "paddle.d" "sound.d" "startup_msp432p401r_ccs.d" "system_msp432p401r.d" "task_accelerometer.d" "task_brick_breaker.d" "task_light_sensor.d" "task_sound.d" "tiles.d" "FreeRTOS\croutine.d" "FreeRTOS\event_groups.d" "FreeRTOS\list.d" "FreeRTOS\queue.d" "FreeRTOS\stream_buffer.d" "FreeRTOS\tasks.d" "FreeRTOS\timers.d" "FreeRTOS\portable\port.d" 
 	-$(RM) "FreeRTOS\portable\portasm.d" 
 	-@echo 'Finished clean'
 	-@echo ' '

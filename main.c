@@ -64,7 +64,7 @@ int main(void)
         "Task_Brick_Breaker",
         configMINIMAL_STACK_SIZE,
         NULL,
-        1,
+        2,
         &Task_Brick_Breaker_Handle
     );
 

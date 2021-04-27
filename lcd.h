@@ -8,6 +8,7 @@
  * Mason Berres
  */
 #include "msp.h"
+#include "tiles.h"
 
 #ifndef LCD_H_
 #define LCD_H_
@@ -126,6 +127,42 @@ void lcd_draw_image(
   const uint8_t *image,
   uint16_t fColor,
   uint16_t bColor
+);
+
+void lcd_draw_tile(
+  uint8_t coly,
+  uint8_t colx,
+  uint8_t tile_width,
+  uint8_t tile_height,
+  image_t *image,
+  bool mirrored,
+  uint16_t bg_color,
+  uint16_t accent_color,
+  uint16_t primary_color,
+  uint16_t highlight_color,
+  uint16_t reflection_color
+);
+
+void lcd_draw_tile_abs(
+  uint8_t y,
+  uint8_t x,
+  uint8_t tile_width,
+  uint8_t tile_height,
+  image_t *image,
+  bool mirrored,
+  uint16_t bg_color,
+  uint16_t accent_color,
+  uint16_t primary_color,
+  uint16_t highlight_color,
+  uint16_t reflection_color
+);
+
+void lcd_draw_bg_tile(
+  uint8_t coly,
+  uint8_t colx,
+  uint8_t tile_width,
+  uint8_t tile_height,
+  uint16_t bg_color
 );
 
 #endif /* LCD_H_ */

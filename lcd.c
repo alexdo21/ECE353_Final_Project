@@ -361,6 +361,107 @@ void lcd_draw_image(
   }
 }
 
+void lcd_draw_tile(
+  uint8_t coly,
+  uint8_t colx,
+  uint8_t tile_width,
+  uint8_t tile_height,
+  image_t *image,
+  bool mirrored,
+  uint16_t bg_color,
+  uint16_t accent_color,
+  uint16_t primary_color,
+  uint16_t highlight_color,
+  uint16_t reflection_color
+)
+{
+  uint8_t x;
+  uint8_t y;
+
+  x = (colx) * tile_height; // convert tile index to screen coordinates
+  y = (coly) * tile_width;  // convert tile index to screen coordinates
+
+  lcd_draw_tile_abs(y, x, tile_width, tile_height, image, mirrored, bg_color, accent_color, primary_color, highlight_color, reflection_color);
+}
+
+void lcd_draw_tile_abs(
+  uint8_t y,
+  uint8_t x,
+  uint8_t tile_width,
+  uint8_t tile_height,
+  image_t *image,
+  bool mirrored,
+  uint16_t bg_color,
+  uint16_t accent_color,
+  uint16_t primary_color,
+  uint16_t highlight_color,
+  uint16_t reflection_color
+)
+{
+  uint16_t i,j;
+
+  Crystalfontz128x128_SetDrawFrame(x, y, x+tile_height-1, y+tile_width-1);
+  HAL_LCD_writeCommand(CM_RAMWR);
+
+  for (i = 0; i < tile_height; i++) {
+        for(j = 0; j < tile_width; j++) {
+            uint8_t pixel = (*image)[i][mirrored ? tile_width - j - 1 : j];
+
+            switch(pixel) {
+                case 0x0:
+                    HAL_LCD_writeData(bg_color >> 8);
+                    HAL_LCD_writeData(bg_color);
+                    break;
+                case 0x1:
+                    HAL_LCD_writeData(accent_color >> 8);
+                    HAL_LCD_writeData(accent_color);
+                    break;
+                case 0x2:
+                    HAL_LCD_writeData(primary_color >> 8);
+                    HAL_LCD_writeData(primary_color);
+                    break;
+                case 0x3:
+                    HAL_LCD_writeData(highlight_color >> 8);
+                    HAL_LCD_writeData(highlight_color);
+                    break;
+                case 0x4:
+                    HAL_LCD_writeData(reflection_color >> 8);
+                    HAL_LCD_writeData(reflection_color);
+                    break;
+                default:
+                    HAL_LCD_writeData(0xF0);
+                    HAL_LCD_writeData(0xF0);
+                    break;
+            }
+        }
+  }
+}
+
+void lcd_draw_bg_tile(
+  uint8_t coly,
+  uint8_t colx,
+  uint8_t tile_width,
+  uint8_t tile_height,
+  uint16_t bg_color
+)
+{
+  uint16_t i,j;
+  uint8_t x;
+  uint8_t y;
+
+  x = (colx) * tile_height;
+  y = (coly) * tile_width;
+
+  Crystalfontz128x128_SetDrawFrame(x, y, x+tile_height-1, y+tile_width-1);
+  HAL_LCD_writeCommand(CM_RAMWR);
+
+  for (i = 0; i < tile_width; i++) {
+        for(j = 0; j < tile_height; j++) {
+            HAL_LCD_writeData(bg_color >> 8);
+            HAL_LCD_writeData(bg_color);
+        }
+  }
+}
 
 
 

@@ -33,4 +33,3 @@ const uint8_t paddleBitmaps[] =
 // Bitmap sizes for paddle
 const uint8_t paddleWidthPixels = 46;
 const uint8_t paddleHeightPixels = 14;
-
