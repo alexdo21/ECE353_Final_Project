@@ -47,7 +47,7 @@ void Task_Accelerometer_Init(void)
     ADC14->MCTL[2] |= ADC14_MCTLN_INCH_11 | ADC14_MCTLN_EOS;
 
     // Enable interrupts AFTER a value is written into MEM[2].
-    ADC14->IER0 |= ADC14_IER0_IE2 ;
+    ADC14->IER0 |= ADC14_IER0_IE0 ;
 
     // Enable ADC Interrupt
     NVIC_EnableIRQ(ADC14_IRQn);
@@ -72,8 +72,27 @@ void Task_Accelerometer_Timer(void *pvParameters)
 
 void Task_Accelerometer_Bottom_Half(void *pvParameters)
 {
+    PADDLE_CMD_t dir;
+    PADDLE_MSG_t msg;
+
     while (1) {
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+
+        if (BOARD_X_DIR < VOLT_1P55) {
+            dir = PADDLE_CMD_LEFT;
+        }
+        else if(BOARD_X_DIR > VOLT_1P75) {
+            dir = PADDLE_CMD_RIGHT;
+        }
+        else {
+            dir = PADDLE_CMD_CENTER;
+        }
+
+        if (dir != PADDLE_CMD_CENTER) {
+            msg.cmd = dir;
+            msg.value = 1;
+            xQueueSendToBack(Queue_Paddle, &msg, portMAX_DELAY);
+        }
 
     }
 }

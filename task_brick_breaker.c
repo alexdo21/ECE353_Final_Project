@@ -26,6 +26,9 @@ void Task_Brick_Breaker(void *pvParameters)
     uint8_t x = 64;
     uint8_t y = 120;
 
+    const uint8_t LCD_BOUNDARY_LEFT = 24;
+    const uint8_t LCD_BOUNDARY_RIGHT = 108;
+
     // Draw the initial starting image of the spaceship.
     lcd_draw_image(
             x,
@@ -43,10 +46,14 @@ void Task_Brick_Breaker(void *pvParameters)
         xQueueReceive(Queue_Paddle, &msg, portMAX_DELAY);
 
         if (msg.cmd == PADDLE_CMD_LEFT) {
-            x -= 1;
+            if (x - 1 >= LCD_BOUNDARY_LEFT) {
+                x -= 1;
+            }
         }
         else if (msg.cmd == PADDLE_CMD_RIGHT) {
-            x += 1;
+            if (x + 1 <= LCD_BOUNDARY_RIGHT) {
+                x += 1;
+            }
         }
 
         // draw new image
