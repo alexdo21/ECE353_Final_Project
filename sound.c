@@ -8,6 +8,30 @@
 #include "main.h"
 #include "sound.h"
 
+/*
+ * Sound Effects
+ */
+Note_t sound1[] =
+{
+    {61224,ONE_EIGTH,false},  // Tone, Time, Delay
+    {30612,ONE_QUARTER,false}
+};
+
+Note_t brick_sound[] =
+{
+    //{300000,ONE_EIGTH,false},  // Tone, Time, Delay
+    {100000,ONE_QUARTER,false}
+};
+
+Note_t coin_sound[] =
+{
+    {30612,ONE_EIGTH,false},  // Tone, Time, Delay
+    {15306,ONE_EIGTH,false}
+};
+
+
+
+
 void ece353_MKII_BUZR_Init(bool en_primary) {
     // Buzzer = P2.7
     P2->DIR |= BIT7;

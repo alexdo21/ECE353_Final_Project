@@ -46,8 +46,15 @@ main.obj: C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/t
 main.obj: C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/task_sound.h
 main.obj: C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/sound.h
 main.obj: C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/task_brick_breaker.h
-main.obj: C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/lcd.h
+main.obj: C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/game.h
+main.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/math.h
+main.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/_defs.h
+main.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/machine/_limits.h
 main.obj: C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/tiles.h
+main.obj: C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/levels.h
+main.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stdlib.h
+main.obj: C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/color_palettes.h
+main.obj: C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/lcd.h
 main.obj: C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/paddle.h
 
 ../main.c: 
@@ -96,6 +103,13 @@ C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/task_sound.
 C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/task_sound.h: 
 C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/sound.h: 
 C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/task_brick_breaker.h: 
-C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/lcd.h: 
+C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/game.h: 
+C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/math.h: 
+C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/_defs.h: 
+C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/machine/_limits.h: 
 C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/tiles.h: 
+C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/levels.h: 
+C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stdlib.h: 
+C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/color_palettes.h: 
+C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/lcd.h: 
 C:/Users/masonberres/Documents/ECE353/workspace/ECE353_Final_Project/paddle.h: 

@@ -198,6 +198,14 @@ const uint8_t ball_0[10][10] = {
 };
 
 const tile_t bricks[] = {
+    { // Background tile
+         .img = NULL,
+         .img_damaged = NULL,
+         .collision_enabled = false,
+         .damaged = false,
+         .durability = 0,
+         .powerup = NONE
+    },
     { // Basic brick
          .img = &brick_basic,
          .img_damaged = &brick_basic_damaged,
@@ -257,9 +265,10 @@ const paddle_t paddles[] = {
 
 const image_t *balls[] = {&ball_0};
 
-
-tile_t tile_live_copy(tile_t tile) {
-
+void tile_live_copy(const tile_t *tile, live_tile_t *live_tile) {
+    live_tile->base_tile = tile;
+    live_tile->damaged = tile->damaged;
+    live_tile->durability = tile->durability;
 }
 
 

@@ -63,6 +63,13 @@ typedef struct{
     bool delay;
 }Note_t;
 
+/*
+ * Sound Effects
+ */
+extern Note_t sound1[];
+extern Note_t brick_sound[];
+extern Note_t coin_sound[];
+
 void ece353_MKII_BUZR_Init(bool en_primary);
 
 void ece353_MKII_BUZR_set_period(uint32_t ticks_period);

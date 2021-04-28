@@ -10,6 +10,7 @@ CMD_SRCS += \
 
 C_SRCS += \
 ../color_palettes.c \
+../game.c \
 C:/Users/masonberres/Documents/ECE353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/portable/MemMang/heap_4.c \
 ../i2c.c \
 ../lcd.c \
@@ -28,6 +29,7 @@ C:/Users/masonberres/Documents/ECE353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/
 
 C_DEPS += \
 ./color_palettes.d \
+./game.d \
 ./heap_4.d \
 ./i2c.d \
 ./lcd.d \
@@ -46,6 +48,7 @@ C_DEPS += \
 
 OBJS += \
 ./color_palettes.obj \
+./game.obj \
 ./heap_4.obj \
 ./i2c.obj \
 ./lcd.obj \
@@ -64,6 +67,7 @@ OBJS += \
 
 OBJS__QUOTED += \
 "color_palettes.obj" \
+"game.obj" \
 "heap_4.obj" \
 "i2c.obj" \
 "lcd.obj" \
@@ -82,6 +86,7 @@ OBJS__QUOTED += \
 
 C_DEPS__QUOTED += \
 "color_palettes.d" \
+"game.d" \
 "heap_4.d" \
 "i2c.d" \
 "lcd.d" \
@@ -100,6 +105,7 @@ C_DEPS__QUOTED += \
 
 C_SRCS__QUOTED += \
 "../color_palettes.c" \
+"../game.c" \
 "C:/Users/masonberres/Documents/ECE353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/portable/MemMang/heap_4.c" \
 "../i2c.c" \
 "../lcd.c" \

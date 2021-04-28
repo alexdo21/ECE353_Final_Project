@@ -30,9 +30,16 @@ typedef struct {
     bool collision_enabled;
     bool damaged;
     uint8_t durability;
+    uint8_t value;
     Powerup powerup;
-    //SoundEffect sound_effect;
+    uint8_t sfx_index;
 } tile_t;
+
+typedef struct {
+    const tile_t *base_tile;
+    bool damaged;
+    uint8_t durability;
+} live_tile_t;
 
 typedef struct {
     image_t *img_body;
@@ -42,5 +49,7 @@ typedef struct {
 extern const tile_t bricks[];
 extern const paddle_t paddles[];
 extern const image_t *balls[];
+
+extern void tile_live_copy(const tile_t *tile, live_tile_t *live_tile);
 
 #endif /* TILES_H_ */

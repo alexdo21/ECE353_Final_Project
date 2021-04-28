@@ -15,8 +15,6 @@
 extern TaskHandle_t Task_Sound_Handle;
 extern QueueHandle_t Queue_Sound;
 
-extern Note_t sound1[];
-
 typedef struct {
     Note_t *sound;
     int sound_length;

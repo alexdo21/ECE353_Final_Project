@@ -5,10 +5,7 @@
  *      Author: Alex Do
  */
 
-#include <main.h>
-#include "tiles.h"
-#include "levels.h"
-#include "color_palettes.h"
+#include <task_brick_breaker.h>
 
 #define PADDLE_QUEUE_LEN  2
 
@@ -21,24 +18,6 @@ void Task_Brick_Breaker_Init(void)
 
     // initialize the LCD
     Crystalfontz128x128_Init();
-}
-
-/*
- * Returns the minimum of two integers
- */
-int min(int val1, int val2) {
-    return (val1 > val2 ) ? val2 : val1;
-}
-
-/*
- * Returns the maximum of two integers
- */
-int max(int val1, int val2) {
-    return (val1 > val2 ) ? val1 : val2;
-}
-
-int clamp(int val, int min_val, int max_val) {
-    return max(min_val, min(val, max_val));
 }
 
 void draw_paddle(uint8_t x, uint8_t y, uint8_t length, paddle_t *paddle, ColorPalette *paddleColors) {
@@ -54,58 +33,77 @@ void draw_ball(uint8_t x, uint8_t y, image_t *ball, ColorPalette *ballColors) {
     lcd_draw_tile_abs(y, x, TILE_WIDTH, TILE_HEIGHT, ball, false, ballColors->bg_color, ballColors->accent_color, ballColors->primary_color, ballColors->highlight_color, ballColors->reflection_color);
 }
 
+void draw_tile_direct_index(uint8_t i, level_t *level) {
+    uint8_t brick_id = level->level_data[i];
+    tile_t brick = bricks[brick_id];
+    ColorPalette *brick_colors = level->custom_colors[brick_id] == NULL ? level->default_colors : level->custom_colors[brick_id];
+
+    uint16_t bg_color = level->default_colors->bg_color;
+    uint16_t accent_color = brick_colors->accent_color;
+    uint16_t primary_color = brick_colors->primary_color;
+    uint16_t highlight_color = brick_colors->highlight_color;
+    uint16_t reflection_color = brick_colors->reflection_color;
+
+    if(brick_id) {
+        lcd_draw_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, brick.damaged ? brick.img_damaged : brick.img, false, bg_color, accent_color, primary_color, highlight_color, reflection_color);
+    } else {
+        lcd_draw_bg_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, bg_color);
+    }
+}
+
+void draw_tile(uint8_t tile_y, uint8_t tile_x, level_t *level, live_level_t *live_level) {
+    int i = tile_y * 13 + tile_x;
+    uint8_t brick_id = level->level_data[i];
+    tile_t brick = bricks[brick_id];
+    live_tile_t live_brick = live_level->tile_state[i];
+    ColorPalette *brick_colors = level->custom_colors[brick_id] == NULL ? level->default_colors : level->custom_colors[brick_id];
+
+    uint16_t bg_color = level->default_colors->bg_color;
+    uint16_t accent_color = brick_colors->accent_color;
+    uint16_t primary_color = brick_colors->primary_color;
+    uint16_t highlight_color = brick_colors->highlight_color;
+    uint16_t reflection_color = brick_colors->reflection_color;
+
+    if(brick_id) {
+        lcd_draw_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, live_brick.damaged ? brick.img_damaged : brick.img, false, bg_color, accent_color, primary_color, highlight_color, reflection_color);
+    } else {
+        lcd_draw_bg_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, bg_color);
+    }
+}
+
 void draw_level(level_t *level) {
     int i;
     for(i = 0; i < 169; i++) {
-        uint8_t brick_id = level->level_data[i];
-        tile_t brick = bricks[brick_id - 1];
-        ColorPalette *brick_colors = level->custom_colors[brick_id - 1] == NULL ? level->default_colors : level->custom_colors[brick_id - 1];
-
-        uint16_t bg_color = level->default_colors->bg_color;
-        uint16_t accent_color = brick_colors->accent_color;
-        uint16_t primary_color = brick_colors->primary_color;
-        uint16_t highlight_color = brick_colors->highlight_color;
-        uint16_t reflection_color = brick_colors->reflection_color;
-
-        if(brick_id) {
-            lcd_draw_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, brick.damaged ? brick.img_damaged : brick.img, false, bg_color, accent_color, primary_color, highlight_color, reflection_color);
-        } else {
-            lcd_draw_bg_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, bg_color);
-        }
+        draw_tile_direct_index(i, level);
     }
 }
 
 
 void Task_Brick_Breaker(void *pvParameters)
 {
-    uint8_t x = 64;
+    uint8_t x = 65 - 20;
     uint8_t y = 118;
 
-    const uint8_t LCD_BOUNDARY_LEFT = 24;
-    const uint8_t LCD_BOUNDARY_RIGHT = 108;
+    const uint8_t LCD_BOUNDARY_LEFT = 0;
+    const uint8_t LCD_BOUNDARY_RIGHT = 90;
 
     level_t level = levels[0];
+
+    live_level_t live_level;
+    level_live_copy(&level, &live_level);
+
     image_t *ball = balls[0];
 
     draw_level(&level);
 
     int8_t paddle_velocity = 0;
-
-
-    // Draw the initial starting image of the spaceship.
-    /*lcd_draw_image(
-            x,
-            y,
-            paddleWidthPixels,
-            paddleHeightPixels,
-            paddleBitmaps,
-            LCD_COLOR_BLUE,
-            LCD_COLOR_BLACK
-    );*/
     draw_paddle(x, y, 2, &paddles[0], &red_palette);
 
     draw_ball(64, 110, ball, &metal_palette);
 
+    Msg_Sound sound_msg = {.sound = &coin_sound[0], .sound_length = 2};
+
+    //xQueueSendToBack(Queue_Sound, &sound_msg, 0);
 
 
     PADDLE_MSG_t msg;
@@ -126,20 +124,50 @@ void Task_Brick_Breaker(void *pvParameters)
             }
         }
 
-        // draw new image
-        /*lcd_draw_image(
-                x,
-                y,
-                paddleWidthPixels,
-                paddleHeightPixels,
-                paddleBitmaps,
-                LCD_COLOR_RED,
-                LCD_COLOR_BLACK
-        );*/
+
+        collision_t collision;
+
+        // Determine if there was a collision with a brick or wall
+        calcCollision(10, 30, -5, -5, &level, &collision);
+
+        if(collision.is_collision) {
+            // if collision was with a brick (not wall)
+            if(collision.is_brick) {
+                int index = collision.tile_y * 13 + collision.tile_x;
+                live_level.tile_state[index].damaged = true;
+                live_level.tile_state[index].durability -= 1;
+
+                if(live_level.tile_state[index].durability == 0) {
+                    // brick was broken
+                    level.level_data[index] = 0;
+                }
+                // redraw the tile (either damaged or gone)
+                draw_tile(collision.tile_y, collision.tile_x, &level, &live_level);
+
+                // Certain blocks can break without affecting the ball trajectory (coins, etc...)
+                if(live_level.tile_state[index].base_tile->collision_enabled) {
+                    // update ball velocity
+                }
+            } else {
+                //wall collision
+
+                if(collision.is_bottom) {
+                    // you lose
+                } else {
+                    // update ball velocity
+                }
+            }
+        }
+
+        if(live_level.bricks_remaining == 0) {
+            // winner
+        }
+
+        // Update paddle position on screen
         draw_paddle(x, y, 2, &paddles[0], &red_palette);
 
         // Delay speed
-        vTaskDelay(pdMS_TO_TICKS(10));
+        //vTaskDelay(pdMS_TO_TICKS(5));
     }
 
 }

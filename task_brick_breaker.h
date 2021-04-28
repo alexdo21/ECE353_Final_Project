@@ -9,6 +9,10 @@
 #define TASK_BRICK_BREAKER_H_
 
 #include <main.h>
+#include <game.h>
+#include "tiles.h"
+#include "levels.h"
+#include "color_palettes.h"
 
 typedef enum {
     PADDLE_CMD_LEFT,

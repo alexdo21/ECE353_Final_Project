@@ -12,12 +12,6 @@
 TaskHandle_t Task_Sound_Handle;
 QueueHandle_t Queue_Sound;
 
-Note_t sound1[] =
-{
-    {61224,ONE_EIGTH,false},  // Tone, Time, Delay
-    {30612,ONE_QUARTER,false}
-};
-
 void Task_Sound_Init(void) {
     // Initialize sound queue
     Queue_Sound = xQueueCreate(QUEUE_LENGTH, sizeof(Msg_Sound));
@@ -32,9 +26,6 @@ void Task_Sound_Init(void) {
  void Task_Sound(void *pvParameters) {
 
     Msg_Sound msg;
-
-    msg.sound = &sound1[0];
-    msg.sound_length = 2;
 
     while(1) {
 
