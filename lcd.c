@@ -361,6 +361,12 @@ void lcd_draw_image(
   }
 }
 
+/*
+ * Draws a tile at the specified tile coordinates with the specified color palette
+ * IMAGE IS DRAWN IN FULL RGB565
+ * x,y are the left,top of the image
+ * image is mirrored across vertical axis if mirrored = true
+ */
 void lcd_draw_tile(
   uint8_t coly,
   uint8_t colx,
@@ -378,12 +384,18 @@ void lcd_draw_tile(
   uint8_t x;
   uint8_t y;
 
-  x = (colx) * tile_height; // convert tile index to screen coordinates
-  y = (coly) * tile_width;  // convert tile index to screen coordinates
+  x = (colx) * TILE_HEIGHT; // convert tile index to screen coordinates
+  y = (coly) * TILE_WIDTH;  // convert tile index to screen coordinates
 
   lcd_draw_tile_abs(y, x, tile_width, tile_height, image, mirrored, bg_color, accent_color, primary_color, highlight_color, reflection_color);
 }
 
+/*
+ * Draws a tile at the specified screen coordinates with the specified color palette
+ * IMAGE IS DRAWN IN FULL RGB565
+ * x,y are the left,top of the image
+ * image is mirrored across vertical axis if mirrored = true
+ */
 void lcd_draw_tile_abs(
   uint8_t y,
   uint8_t x,
@@ -400,7 +412,7 @@ void lcd_draw_tile_abs(
 {
   uint16_t i,j;
 
-  Crystalfontz128x128_SetDrawFrame(x, y, x+tile_height-1, y+tile_width-1);
+  Crystalfontz128x128_SetDrawFrame(x+1, y+1, x+tile_height, y+tile_width);
   HAL_LCD_writeCommand(CM_RAMWR);
 
   for (i = 0; i < tile_height; i++) {
@@ -437,6 +449,97 @@ void lcd_draw_tile_abs(
   }
 }
 
+/*
+ * Draws a tile at the specified tile coordinates with the specified color palette
+ * IMAGE IS DRAWN IN FULL RGB565
+ * x,y are the left,top of the image
+ * image is mirrored across vertical axis if mirrored = true
+ */
+void lcd_draw_big_tile(
+  uint8_t coly,
+  uint8_t colx,
+  uint8_t tile_width,
+  uint8_t tile_height,
+  big_image_t *image,
+  bool mirrored,
+  uint16_t bg_color,
+  uint16_t accent_color,
+  uint16_t primary_color,
+  uint16_t highlight_color,
+  uint16_t reflection_color
+)
+{
+  uint8_t x;
+  uint8_t y;
+
+  x = (colx) * TILE_HEIGHT; // convert tile index to screen coordinates
+  y = (coly) * TILE_WIDTH;  // convert tile index to screen coordinates
+
+  lcd_draw_big_tile_abs(y, x, tile_width, tile_height, image, mirrored, bg_color, accent_color, primary_color, highlight_color, reflection_color);
+}
+
+/*
+ * Draws a tile at the specified screen coordinates with the specified color palette
+ * IMAGE IS DRAWN IN FULL RGB565
+ * x,y are the left,top of the image
+ * image is mirrored across vertical axis if mirrored = true
+ */
+void lcd_draw_big_tile_abs(
+  uint8_t y,
+  uint8_t x,
+  uint8_t tile_width,
+  uint8_t tile_height,
+  big_image_t *image,
+  bool mirrored,
+  uint16_t bg_color,
+  uint16_t accent_color,
+  uint16_t primary_color,
+  uint16_t highlight_color,
+  uint16_t reflection_color
+)
+{
+  uint16_t i,j;
+
+  Crystalfontz128x128_SetDrawFrame(x+1, y+1, x+tile_height, y+tile_width);
+  HAL_LCD_writeCommand(CM_RAMWR);
+
+  for (i = 0; i < tile_height; i++) {
+        for(j = 0; j < tile_width; j++) {
+            uint8_t pixel = (*image)[i][mirrored ? tile_width - j - 1 : j];
+
+            switch(pixel) {
+                case 0x0:
+                    HAL_LCD_writeData(bg_color >> 8);
+                    HAL_LCD_writeData(bg_color);
+                    break;
+                case 0x1:
+                    HAL_LCD_writeData(accent_color >> 8);
+                    HAL_LCD_writeData(accent_color);
+                    break;
+                case 0x2:
+                    HAL_LCD_writeData(primary_color >> 8);
+                    HAL_LCD_writeData(primary_color);
+                    break;
+                case 0x3:
+                    HAL_LCD_writeData(highlight_color >> 8);
+                    HAL_LCD_writeData(highlight_color);
+                    break;
+                case 0x4:
+                    HAL_LCD_writeData(reflection_color >> 8);
+                    HAL_LCD_writeData(reflection_color);
+                    break;
+                default:
+                    HAL_LCD_writeData(0xF0);
+                    HAL_LCD_writeData(0xF0);
+                    break;
+            }
+        }
+  }
+}
+
+/*
+ * Draws a solid background tile at the specified tile coordinates (NOT screen coordinates)
+ */
 void lcd_draw_bg_tile(
   uint8_t coly,
   uint8_t colx,
@@ -452,7 +555,7 @@ void lcd_draw_bg_tile(
   x = (colx) * tile_height;
   y = (coly) * tile_width;
 
-  Crystalfontz128x128_SetDrawFrame(x, y, x+tile_height-1, y+tile_width-1);
+  Crystalfontz128x128_SetDrawFrame(x+1, y+1, x+tile_height, y+tile_width);
   HAL_LCD_writeCommand(CM_RAMWR);
 
   for (i = 0; i < tile_width; i++) {
@@ -461,6 +564,52 @@ void lcd_draw_bg_tile(
             HAL_LCD_writeData(bg_color);
         }
   }
+}
+
+/*
+ * Renders a string of text on the LCD in the font/size specified in font.c
+ * x,y specify the left,top coordinates to start drawing the text at
+ * kerning specifies spacing between characters (not working)
+ */
+void lcd_draw_text(char *string, uint8_t x, uint8_t y, uint16_t fColor, uint16_t bColor, uint8_t kerning) {
+    uint16_t i,j,k;
+    uint8_t data;
+
+    int str_len = strlen(string);
+
+    uint8_t c_x = x;
+    uint8_t c_y = y;
+
+    for(i = 0; i < str_len; i++) {
+        // get next char in string and load its font descriptor from the font table
+        char c = string[i];
+        FONT_CHAR_INFO fci = char_to_descriptor(c);
+
+        // Prepare LCD buffer for writing next char bitmap
+        Crystalfontz128x128_SetDrawFrame(c_x, c_y, c_x + 7, c_y+9);
+        HAL_LCD_writeCommand(CM_RAMWR);
+
+        for(j = 0; j < 10; j++)
+        {
+              data = fci.width == 0 ? 0x00 : microsoftSansSerif_8ptBitmaps[fci.offset + j]; // load bitmap data for row in char bitmap, injecting space for any missing characters
+              for(k = 0; k < 8; k++)
+              {
+                  if ( data & 0x80)
+                  {
+                      HAL_LCD_writeData(fColor >> 8);
+                      HAL_LCD_writeData(fColor);
+                  }
+                  else
+                  {
+                      HAL_LCD_writeData(bColor >> 8);
+                      HAL_LCD_writeData(bColor);
+                  }
+                  data = data << 1;
+              }
+        }
+
+        c_x += 8; // move right to next char position
+    }
 }
 
 

@@ -9,6 +9,8 @@
  */
 #include "msp.h"
 #include "tiles.h"
+#include "font.h"
+#include "string.h"
 
 #ifndef LCD_H_
 #define LCD_H_
@@ -157,6 +159,34 @@ void lcd_draw_tile_abs(
   uint16_t reflection_color
 );
 
+void lcd_draw_big_tile(
+  uint8_t coly,
+  uint8_t colx,
+  uint8_t tile_width,
+  uint8_t tile_height,
+  big_image_t *image,
+  bool mirrored,
+  uint16_t bg_color,
+  uint16_t accent_color,
+  uint16_t primary_color,
+  uint16_t highlight_color,
+  uint16_t reflection_color
+);
+
+void lcd_draw_big_tile_abs(
+  uint8_t y,
+  uint8_t x,
+  uint8_t tile_width,
+  uint8_t tile_height,
+  big_image_t *image,
+  bool mirrored,
+  uint16_t bg_color,
+  uint16_t accent_color,
+  uint16_t primary_color,
+  uint16_t highlight_color,
+  uint16_t reflection_color
+);
+
 void lcd_draw_bg_tile(
   uint8_t coly,
   uint8_t colx,
@@ -164,5 +194,7 @@ void lcd_draw_bg_tile(
   uint8_t tile_height,
   uint16_t bg_color
 );
+
+void lcd_draw_text(char *string, uint8_t x, uint8_t y, uint16_t fColor, uint16_t bColor, uint8_t kerning);
 
 #endif /* LCD_H_ */
