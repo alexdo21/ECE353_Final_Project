@@ -24,6 +24,7 @@ ORDERED_OBJS += \
 "./system_msp432p401r.obj" \
 "./task_accelerometer.obj" \
 "./task_brick_breaker.obj" \
+"./task_button.obj" \
 "./task_light_sensor.obj" \
 "./task_sound.obj" \
 "./tiles.obj" \
@@ -36,6 +37,7 @@ ORDERED_OBJS += \
 "./FreeRTOS/timers.obj" \
 "./FreeRTOS/portable/port.obj" \
 "./FreeRTOS/portable/portasm.obj" \
+"../ece353_staff.lib" \
 "../msp432p401r.cmd" \
 $(GEN_CMDS__FLAG) \
 -llibc.a \
@@ -162,11 +164,11 @@ BIN_OUTPUTS__QUOTED += \
 
 
 # All Target
-all: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
+all: $(OBJS) $(CMD_SRCS) $(LIB_SRCS) $(GEN_CMDS)
 	@$(MAKE) --no-print-directory -Onone "ECE353_Final_Project.out"
 
 # Tool invocations
-ECE353_Final_Project.out: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
+ECE353_Final_Project.out: $(OBJS) $(CMD_SRCS) $(LIB_SRCS) $(GEN_CMDS)
 	@echo 'Building target: "$@"'
 	@echo 'Invoking: Arm Linker'
 	"C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/bin/armcl" -mv7M4 --code_state=16 --float_support=FPv4SPD16 -me --advice:power=all --define=__MSP432P401R__ --define=ccs -g --gcc --diag_warning=225 --diag_wrap=off --display_error_number --abi=eabi -z -m"ECE353_Final_Project.map" --heap_size=1024 --stack_size=512 -i"C:/ti/ccs1020/ccs/ccs_base/arm/include" -i"C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/lib" -i"C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include" --reread_libs --diag_wrap=off --display_error_number --warn_sections --xml_link_info="ECE353_Final_Project_linkInfo.xml" --rom_model -o "ECE353_Final_Project.out" $(ORDERED_OBJS)
@@ -183,8 +185,8 @@ ECE353_Final_Project.hex: $(EXE_OUTPUTS)
 # Other Targets
 clean:
 	-$(RM) $(BIN_OUTPUTS__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "color_palettes.obj" "game.obj" "heap_4.obj" "i2c.obj" "lcd.obj" "levels.obj" "main.obj" "opt3001.obj" "paddle.obj" "sound.obj" "startup_msp432p401r_ccs.obj" "system_msp432p401r.obj" "task_accelerometer.obj" "task_brick_breaker.obj" "task_light_sensor.obj" "task_sound.obj" "tiles.obj" "FreeRTOS\croutine.obj" "FreeRTOS\event_groups.obj" "FreeRTOS\list.obj" "FreeRTOS\queue.obj" "FreeRTOS\stream_buffer.obj" "FreeRTOS\tasks.obj" "FreeRTOS\timers.obj" "FreeRTOS\portable\port.obj" "FreeRTOS\portable\portasm.obj" 
-	-$(RM) "color_palettes.d" "game.d" "heap_4.d" "i2c.d" "lcd.d" "levels.d" "main.d" "opt3001.d" "paddle.d" "sound.d" "startup_msp432p401r_ccs.d" "system_msp432p401r.d" "task_accelerometer.d" "task_brick_breaker.d" "task_light_sensor.d" "task_sound.d" "tiles.d" "FreeRTOS\croutine.d" "FreeRTOS\event_groups.d" "FreeRTOS\list.d" "FreeRTOS\queue.d" "FreeRTOS\stream_buffer.d" "FreeRTOS\tasks.d" "FreeRTOS\timers.d" "FreeRTOS\portable\port.d" 
+	-$(RM) "color_palettes.obj" "game.obj" "heap_4.obj" "i2c.obj" "lcd.obj" "levels.obj" "main.obj" "opt3001.obj" "paddle.obj" "sound.obj" "startup_msp432p401r_ccs.obj" "system_msp432p401r.obj" "task_accelerometer.obj" "task_brick_breaker.obj" "task_button.obj" "task_light_sensor.obj" "task_sound.obj" "tiles.obj" "FreeRTOS\croutine.obj" "FreeRTOS\event_groups.obj" "FreeRTOS\list.obj" "FreeRTOS\queue.obj" "FreeRTOS\stream_buffer.obj" "FreeRTOS\tasks.obj" "FreeRTOS\timers.obj" "FreeRTOS\portable\port.obj" "FreeRTOS\portable\portasm.obj" 
+	-$(RM) "color_palettes.d" "game.d" "heap_4.d" "i2c.d" "lcd.d" "levels.d" "main.d" "opt3001.d" "paddle.d" "sound.d" "startup_msp432p401r_ccs.d" "system_msp432p401r.d" "task_accelerometer.d" "task_brick_breaker.d" "task_button.d" "task_light_sensor.d" "task_sound.d" "tiles.d" "FreeRTOS\croutine.d" "FreeRTOS\event_groups.d" "FreeRTOS\list.d" "FreeRTOS\queue.d" "FreeRTOS\stream_buffer.d" "FreeRTOS\tasks.d" "FreeRTOS\timers.d" "FreeRTOS\portable\port.d" 
 	-$(RM) "FreeRTOS\portable\portasm.d" 
 	-@echo 'Finished clean'
 	-@echo ' '

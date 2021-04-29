@@ -46,6 +46,28 @@ bool is_wall(uint8_t x) {
     return x == 0 || x == 130;
 }
 
+void update_ball_velocity(ball_t *ball, collision_t *collision)
+{
+    // game start
+    if (collision == NULL) {
+        // initial ball movement
+        ball->ball_vel_x = 10;
+        ball->ball_vel_y = 10;
+    }
+    // brick
+    else if (collision->is_brick) {
+        // TODO adjust ball velocity when brick collision
+        ball->ball_vel_x = collision->new_ball_vel_x;
+        ball->ball_vel_y = collision->new_ball_vel_y;
+    }
+    // wall
+    else {
+        // TODO adjust ball velocity when wall collision
+        ball->ball_vel_x = collision->new_ball_vel_x;
+        ball->ball_vel_y = collision->new_ball_vel_y;
+    }
+}
+
 void calcCollision(uint8_t ball_x, uint8_t ball_y, int8_t ball_vel_x, int8_t ball_vel_y, level_t *level, collision_t *collision) {
 
     collision->is_collision = false;

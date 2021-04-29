@@ -55,6 +55,7 @@ int main(void)
     Task_Light_Sensor_Init();
     Task_Accelerometer_Init();
     Task_Sound_Init();
+    Task_Button_Init();
     Task_Brick_Breaker_Init();
 
     __enable_irq();
@@ -103,6 +104,15 @@ int main(void)
         3,
         &Task_Sound_Handle
     );
+
+//    xTaskCreate(
+//        Task_Button,
+//        "Task_Button",
+//        configMINIMAL_STACK_SIZE,
+//        NULL,
+//        3,
+//        &Task_Button_Handle
+//    );
 
     /* Start the FreeRTOS scheduler */
     vTaskStartScheduler();

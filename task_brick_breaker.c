@@ -88,36 +88,35 @@ void Task_Brick_Breaker(void *pvParameters)
     const uint8_t LCD_BOUNDARY_RIGHT = 90;
 
     level_t level = levels[0];
-
     live_level_t live_level;
     level_live_copy(&level, &live_level);
-
-    image_t *ball = balls[0];
 
     draw_level(&level);
 
     int8_t paddle_velocity = 0;
     draw_paddle(x, y, 2, &paddles[0], &red_palette);
 
-    draw_ball(64, 110, ball, &metal_palette);
+    ball_t ball = balls[0];
+    draw_ball(64, 110, ball.img, &metal_palette);
 
     Msg_Sound sound_msg = {.sound = &coin_sound[0], .sound_length = 2};
-
     //xQueueSendToBack(Queue_Sound, &sound_msg, 0);
 
+//    BUTTON_MSG_t btn_msg;
+//    xQueueReceive(Queue_Button, &btn_msg, portMAX_DELAY); // start game
+    // update_ball_velocity(&ball, NULL);
 
-    PADDLE_MSG_t msg;
-
+    PADDLE_MSG_t paddle_msg;
     while(1) {
-        xQueueReceive(Queue_Paddle, &msg, portMAX_DELAY);
+        xQueueReceive(Queue_Paddle, &paddle_msg, portMAX_DELAY);
 
-        if (msg.cmd == PADDLE_CMD_LEFT) {
+        if (paddle_msg.cmd == PADDLE_CMD_LEFT) {
             if (x - 1 >= LCD_BOUNDARY_LEFT) {
                 x -= 1;
                 paddle_velocity = clamp(paddle_velocity - 1, -5, 5); // increase paddle velocity in negative direction until max speed reached
             }
         }
-        else if (msg.cmd == PADDLE_CMD_RIGHT) {
+        else if (paddle_msg.cmd == PADDLE_CMD_RIGHT) {
             if (x + 1 <= LCD_BOUNDARY_RIGHT) {
                 x += 1;
                 paddle_velocity = clamp(paddle_velocity + 1, -5, 5); // increase paddle velocity in positive direction until max speed reached
@@ -147,14 +146,18 @@ void Task_Brick_Breaker(void *pvParameters)
                 // Certain blocks can break without affecting the ball trajectory (coins, etc...)
                 if(live_level.tile_state[index].base_tile->collision_enabled) {
                     // update ball velocity
+                    update_ball_velocity(&ball, &collision);
+                    // update ball position
                 }
-            } else {
-                //wall collision
 
+            //wall collision
+            } else {
                 if(collision.is_bottom) {
                     // you lose
                 } else {
                     // update ball velocity
+                    update_ball_velocity(&ball, &collision);
+                    // update ball position
                 }
             }
         }

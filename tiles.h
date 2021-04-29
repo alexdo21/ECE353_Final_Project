@@ -46,9 +46,18 @@ typedef struct {
     image_t *img_end;
 } paddle_t;
 
+typedef struct {
+    image_t *img;
+    uint8_t ball_x;
+    uint8_t ball_y;
+    uint8_t ball_vel_x;
+    uint8_t ball_vel_y;
+} ball_t;
+
 extern const tile_t bricks[];
 extern const paddle_t paddles[];
-extern const image_t *balls[];
+extern const ball_t balls[];
+//extern const image_t *balls[];
 
 extern void tile_live_copy(const tile_t *tile, live_tile_t *live_tile);
 

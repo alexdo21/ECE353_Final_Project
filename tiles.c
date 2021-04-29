@@ -263,7 +263,17 @@ const paddle_t paddles[] = {
     }
 };
 
-const image_t *balls[] = {&ball_0};
+const ball_t balls[] = {
+    {
+         .img = &ball_0,
+         .ball_x = 64,
+         .ball_y = 110,
+         .ball_vel_x = 0,
+         .ball_vel_y = 0
+    }
+};
+
+//const image_t *balls[] = {&ball_0};
 
 void tile_live_copy(const tile_t *tile, live_tile_t *live_tile) {
     live_tile->base_tile = tile;

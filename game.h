@@ -33,6 +33,8 @@ extern int max(int val1, int val2);
 extern int clamp(int val, int min_val, int max_val);
 extern bool inRange(int val, int min_val, int max_val);
 
+extern void update_ball_velocity(ball_t *ball, collision_t *collision);
+
 /*
  * Collision detection
  */
