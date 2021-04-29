@@ -13,6 +13,7 @@ LIB_SRCS += \
 
 C_SRCS += \
 ../color_palettes.c \
+../font.c \
 ../game.c \
 C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/portable/MemMang/heap_4.c \
 ../i2c.c \
@@ -33,6 +34,7 @@ C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/
 
 C_DEPS += \
 ./color_palettes.d \
+./font.d \
 ./game.d \
 ./heap_4.d \
 ./i2c.d \
@@ -53,6 +55,7 @@ C_DEPS += \
 
 OBJS += \
 ./color_palettes.obj \
+./font.obj \
 ./game.obj \
 ./heap_4.obj \
 ./i2c.obj \
@@ -73,6 +76,7 @@ OBJS += \
 
 OBJS__QUOTED += \
 "color_palettes.obj" \
+"font.obj" \
 "game.obj" \
 "heap_4.obj" \
 "i2c.obj" \
@@ -93,6 +97,7 @@ OBJS__QUOTED += \
 
 C_DEPS__QUOTED += \
 "color_palettes.d" \
+"font.d" \
 "game.d" \
 "heap_4.d" \
 "i2c.d" \
@@ -113,6 +118,7 @@ C_DEPS__QUOTED += \
 
 C_SRCS__QUOTED += \
 "../color_palettes.c" \
+"../font.c" \
 "../game.c" \
 "C:/Users/Alex Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/portable/MemMang/heap_4.c" \
 "../i2c.c" \

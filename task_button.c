@@ -10,10 +10,13 @@
 TaskHandle_t Task_Button_Handle;
 QueueHandle_t Queue_Button;
 
+#define BUTTON_QUEUE_LEN  2
 
 void Task_Button_Init(void)
 {
     ece353_staff_init(true);
+    Queue_Button = xQueueCreate(BUTTON_QUEUE_LEN,sizeof(BUTTON_MSG_t));
+
 }
 
 bool debounce_s1(void)

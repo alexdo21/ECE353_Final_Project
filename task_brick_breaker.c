@@ -7,6 +7,8 @@
 
 #include <task_brick_breaker.h>
 
+#define LCD_BOUNDARY_LEFT  0
+#define LCD_BOUNDARY_RIGHT  90
 #define PADDLE_QUEUE_LEN  2
 
 TaskHandle_t Task_Brick_Breaker_Handle;
@@ -29,8 +31,8 @@ void draw_paddle(uint8_t x, uint8_t y, uint8_t length, paddle_t *paddle, ColorPa
     lcd_draw_tile_abs(y, x+((i)*TILE_WIDTH), TILE_WIDTH, TILE_HEIGHT, paddle->img_end, true, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
 }
 
-void draw_ball(uint8_t x, uint8_t y, image_t *ball, ColorPalette *ballColors) {
-    lcd_draw_tile_abs(y, x, TILE_WIDTH, TILE_HEIGHT, ball, false, ballColors->bg_color, ballColors->accent_color, ballColors->primary_color, ballColors->highlight_color, ballColors->reflection_color);
+void draw_ball(uint8_t x, uint8_t y, ball_t *ball, ColorPalette *ballColors) {
+    lcd_draw_tile_abs(y, x, TILE_WIDTH, TILE_HEIGHT, ball->img, false, ballColors->bg_color, ballColors->accent_color, ballColors->primary_color, ballColors->highlight_color, ballColors->reflection_color);
 }
 
 void draw_tile_direct_index(uint8_t i, level_t *level) {
@@ -81,45 +83,43 @@ void draw_level(level_t *level) {
 
 void Task_Brick_Breaker(void *pvParameters)
 {
-    uint8_t x = 65 - 20;
-    uint8_t y = 118;
-
-    const uint8_t LCD_BOUNDARY_LEFT = 0;
-    const uint8_t LCD_BOUNDARY_RIGHT = 90;
-
+    // level
     level_t level = levels[0];
     live_level_t live_level;
     level_live_copy(&level, &live_level);
-
     draw_level(&level);
 
-    int8_t paddle_velocity = 0;
-    draw_paddle(x, y, 2, &paddles[0], &red_palette);
+    // paddle
+    paddle_t paddle = paddles[0];
+    draw_paddle(paddle.x, paddle.y, paddle.length, &paddle, &red_palette);
 
+    // ball
     ball_t ball = balls[0];
-    draw_ball(64, 110, ball.img, &metal_palette);
+    draw_ball(ball.x, ball.y, &ball, &metal_palette);
 
+    // sound
     Msg_Sound sound_msg = {.sound = &coin_sound[0], .sound_length = 2};
     //xQueueSendToBack(Queue_Sound, &sound_msg, 0);
 
-//    BUTTON_MSG_t btn_msg;
-//    xQueueReceive(Queue_Button, &btn_msg, portMAX_DELAY); // start game
-    // update_ball_velocity(&ball, NULL);
+    // wait for button to start game
+    BUTTON_MSG_t btn_msg;
+    xQueueReceive(Queue_Button, &btn_msg, portMAX_DELAY); // start game
+    update_ball_velocity(&ball, NULL);
 
     PADDLE_MSG_t paddle_msg;
     while(1) {
         xQueueReceive(Queue_Paddle, &paddle_msg, portMAX_DELAY);
 
         if (paddle_msg.cmd == PADDLE_CMD_LEFT) {
-            if (x - 1 >= LCD_BOUNDARY_LEFT) {
-                x -= 1;
-                paddle_velocity = clamp(paddle_velocity - 1, -5, 5); // increase paddle velocity in negative direction until max speed reached
+            if (paddle.x - 1 >= LCD_BOUNDARY_LEFT) {
+                paddle.x -= 1;
+                paddle.velocity = clamp(paddle.velocity - 1, -5, 5); // increase paddle velocity in negative direction until max speed reached
             }
         }
         else if (paddle_msg.cmd == PADDLE_CMD_RIGHT) {
-            if (x + 1 <= LCD_BOUNDARY_RIGHT) {
-                x += 1;
-                paddle_velocity = clamp(paddle_velocity + 1, -5, 5); // increase paddle velocity in positive direction until max speed reached
+            if (paddle.x + 1 <= LCD_BOUNDARY_RIGHT) {
+                paddle.x += 1;
+                paddle.velocity = clamp(paddle.velocity + 1, -5, 5); // increase paddle velocity in positive direction until max speed reached
             }
         }
 
@@ -167,7 +167,7 @@ void Task_Brick_Breaker(void *pvParameters)
         }
 
         // Update paddle position on screen
-        draw_paddle(x, y, 2, &paddles[0], &red_palette);
+        draw_paddle(paddle.x, paddle.y, paddle.length, &paddles[0], &red_palette);
 
         // Delay speed
         //vTaskDelay(pdMS_TO_TICKS(5));

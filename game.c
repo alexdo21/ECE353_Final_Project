@@ -54,20 +54,20 @@ void update_ball_velocity(ball_t *ball, collision_t *collision)
     // game start
     if (collision == NULL) {
         // initial ball movement
-        ball->ball_vel_x = 10;
-        ball->ball_vel_y = 10;
+        ball->vel_x = 10;
+        ball->vel_y = 10;
     }
     // brick
     else if (collision->is_brick) {
         // TODO adjust ball velocity when brick collision
-        ball->ball_vel_x = collision->new_ball_vel_x;
-        ball->ball_vel_y = collision->new_ball_vel_y;
+        ball->vel_x = collision->new_ball_vel_x;
+        ball->vel_y = collision->new_ball_vel_y;
     }
     // wall
     else {
         // TODO adjust ball velocity when wall collision
-        ball->ball_vel_x = collision->new_ball_vel_x;
-        ball->ball_vel_y = collision->new_ball_vel_y;
+        ball->vel_x = collision->new_ball_vel_x;
+        ball->vel_y = collision->new_ball_vel_y;
     }
 }
 

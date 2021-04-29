@@ -57,6 +57,10 @@ typedef struct {
 typedef struct {
     image_t *img_body;  // bitmap for paddle body
     image_t *img_end;   // bitmap for paddle left end (mirrored for right end)
+    uint8_t x;
+    uint8_t y;
+    uint8_t length;
+    uint8_t velocity;
 } paddle_t;
 
 /*
@@ -64,10 +68,10 @@ typedef struct {
  */
 typedef struct {
     image_t *img;       // bitmap for ball
-    uint8_t ball_x;     // ball's current x screen coordinate
-    uint8_t ball_y;     // ball's current y screen coordinate
-    uint8_t ball_vel_x; // ball's current x velocity
-    uint8_t ball_vel_y; // ball's current y velocity
+    uint8_t x;     // ball's current x screen coordinate
+    uint8_t y;     // ball's current y screen coordinate
+    uint8_t vel_x; // ball's current x velocity
+    uint8_t vel_y; // ball's current y velocity
 } ball_t;
 
 extern const uint8_t small_explosion[10][10];

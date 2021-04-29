@@ -58,6 +58,7 @@ main.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stdlib.
 main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/color_palettes.h
 main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/task_button.h
 main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/lcd.h
+main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/font.h
 main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/paddle.h
 
 ../main.c: 
@@ -118,4 +119,5 @@ C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stdlib.h:
 C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/color_palettes.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/task_button.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/lcd.h: 
+C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/font.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/paddle.h: 

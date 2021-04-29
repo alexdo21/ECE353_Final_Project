@@ -105,14 +105,14 @@ int main(void)
         &Task_Sound_Handle
     );
 
-//    xTaskCreate(
-//        Task_Button,
-//        "Task_Button",
-//        configMINIMAL_STACK_SIZE,
-//        NULL,
-//        3,
-//        &Task_Button_Handle
-//    );
+    xTaskCreate(
+        Task_Button,
+        "Task_Button",
+        configMINIMAL_STACK_SIZE,
+        NULL,
+        2,
+        &Task_Button_Handle
+    );
 
     /* Start the FreeRTOS scheduler */
     vTaskStartScheduler();

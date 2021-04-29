@@ -333,7 +333,11 @@ const tile_t bricks[] = {
 const paddle_t paddles[] = {
     { // Default paddle
          .img_body = &paddle_body_0,
-         .img_end = &paddle_end_0
+         .img_end = &paddle_end_0,
+         .x = 45,
+         .y = 118,
+         .length = 2,
+         .velocity = 0
     }
 };
 
@@ -341,10 +345,10 @@ const ball_t balls[] = {
     {
 		// Default ball
          .img = &ball_0,
-         .ball_x = 64,
-         .ball_y = 110,
-         .ball_vel_x = 0,
-         .ball_vel_y = 0
+         .x = 60,
+         .y = 110,
+         .vel_x = 0,
+         .vel_y = 0
     }
 };
 
