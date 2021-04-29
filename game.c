@@ -63,6 +63,11 @@ void update_ball_velocity(ball_t *ball, collision_t *collision)
         ball->vel_x = collision->new_ball_vel_x;
         ball->vel_y = collision->new_ball_vel_y;
     }
+    else if (collision->is_paddle) {
+        // TODO adjust ball velocity when brick collision
+        ball->vel_x = collision->new_ball_vel_x;
+        ball->vel_y = collision->new_ball_vel_y;
+    }
     // wall
     else {
         // TODO adjust ball velocity when wall collision

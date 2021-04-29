@@ -22,6 +22,7 @@ typedef struct {
     bool is_collision; // true if result is a collision
     bool is_brick;     // true if collision was with a brick (only valid if is_collision = true), false if collision with a wall
     bool is_bottom;    // true if collision was with bottom wall (only valid if is_collision = true and is_brick = false)
+    bool is_paddle;
     int8_t tile_x;     // tile x coordinate the collision occurred at
     int8_t tile_y;     // tile y coordinate the collision occurred at
     int8_t new_ball_vel_x; // new ball x velocity after collision
