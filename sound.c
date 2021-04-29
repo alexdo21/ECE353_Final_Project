@@ -9,29 +9,56 @@
 #include "sound.h"
 
 /*
- * Sound Effects
+ * Brick Breaker Sound Effects
  */
-Note_t sound1[] =
+
+/*
+ * Sound when ball contacts the paddle
+ */
+Note_t paddle_sound[] =
 {
-    {61224,ONE_EIGTH,false},  // Tone, Time, Delay
-    {30612,ONE_QUARTER,false}
+     // 100 hz
+    {30000,ONE_SIXTEENTH,false},  // Tone, Time, Delay
 };
 
+/*
+ * Sound when ball contacts a normal brick
+ */
 Note_t brick_sound[] =
 {
-    //{300000,ONE_EIGTH,false},  // Tone, Time, Delay
-    {100000,ONE_QUARTER,false}
+     // 50 hz
+    {60000,ONE_SIXTEENTH,false},  // Tone, Time, Delay
 };
 
+/*
+ * Sound when ball contacts a coin
+ */
 Note_t coin_sound[] =
 {
-    {30612,ONE_EIGTH,false},  // Tone, Time, Delay
-    {15306,ONE_EIGTH,false}
+    {3826,ONE_EIGTH,false},  // Tone, Time, Delay
+    {1913,ONE_EIGTH,false}
 };
 
+/*
+ * Sound when ball contacts explosive barrel
+ */
+Note_t explosion_sound[] =
+{
+     // 50 hz
+    {50000,ONE_EIGTH,false},  // Tone, Time, Delay
+    {20000,ONE_EIGTH,false},  // Tone, Time, Delay
+    {60000,ONE_HALF,false},  // Tone, Time, Delay
+};
+
+/*
+ * List of the possible sound effects that a tile can use
+ */
+Note_t *tile_sounds[] = {&brick_sound[0], &coin_sound[0], &explosion_sound[0]};
 
 
-
+/*
+ * Initialize the MKII buzzer hardware
+ */
 void ece353_MKII_BUZR_Init(bool en_primary) {
     // Buzzer = P2.7
     P2->DIR |= BIT7;
@@ -43,13 +70,17 @@ void ece353_MKII_BUZR_Init(bool en_primary) {
     }
 }
 
+/*
+ * Sets the sound frequency of the buzzer
+ * ticks = 24000000/8/frequency in hz
+ */
 void ece353_MKII_BUZR_set_period(uint32_t ticks_period) {
 
     // Set the period for TimerA peripheral
     TIMER_A0->CCR[0] = ticks_period - 1;
 
     // Configure PWM duty cycle
-    TIMER_A0->CCR[4] = (int) ticks_period / 2; // 50% duty
+    TIMER_A0->CCR[4] = (int) ticks_period/64; // 50% duty
 
     // Set the OUT MODE to be mode 7 for each
     // PWM output
@@ -58,9 +89,13 @@ void ece353_MKII_BUZR_set_period(uint32_t ticks_period) {
     // Sel system clock
     // clock is relevant to period, not enable/disable timer
     TIMER_A0->CTL = TIMER_A_CTL_SSEL__SMCLK;
+    TIMER_A0->CTL |= TIMER_A_CTL_ID_3; // clock divider (by 8) to allow buzzer to produce lower frequencies
 
 }
 
+/*
+ * Enables or disabled the buzzer
+ */
 void ece353_MKII_BUZR_en(bool enabled) {
 
     // Turn on/off the TimerA peripheral
@@ -96,6 +131,11 @@ uint32_t music_get_time_delay(measure_time_t time)
         case ONE_EIGTH:
         {
             time_return  = time_return / 8;
+            break;
+        }
+        case ONE_SIXTEENTH:
+        {
+            time_return  = time_return / 16;
             break;
         }
         case THREE_EIGTH:

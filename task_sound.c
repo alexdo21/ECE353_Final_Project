@@ -21,7 +21,7 @@ void Task_Sound_Init(void) {
 }
 
  /******************************************************************************
- * Used to read light sensor every x ms and publishes to queue
+ * Plays sound effects
  ******************************************************************************/
  void Task_Sound(void *pvParameters) {
 
@@ -29,8 +29,10 @@ void Task_Sound_Init(void) {
 
     while(1) {
 
+        // Wait for sound effect request to be received
         xQueueReceive(Queue_Sound, &msg, portMAX_DELAY);
 
+        // Play received sound and then wait for next sound
         play_sound(msg.sound, msg.sound_length);
     }
  }

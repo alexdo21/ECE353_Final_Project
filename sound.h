@@ -54,6 +54,7 @@ typedef enum measure_time_t {
     ONE_QUARTER,
     ONE_HALF,
     ONE_EIGTH,
+    ONE_SIXTEENTH,
     THREE_EIGTH
 } measure_time_t;
 
@@ -66,9 +67,11 @@ typedef struct{
 /*
  * Sound Effects
  */
-extern Note_t sound1[];
 extern Note_t brick_sound[];
 extern Note_t coin_sound[];
+extern Note_t explosion_sound[];
+
+extern Note_t *tile_sounds[];
 
 void ece353_MKII_BUZR_Init(bool en_primary);
 

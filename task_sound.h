@@ -15,9 +15,12 @@
 extern TaskHandle_t Task_Sound_Handle;
 extern QueueHandle_t Queue_Sound;
 
+/*
+ * Represents a sound for the task to play
+ */
 typedef struct {
-    Note_t *sound;
-    int sound_length;
+    Note_t *sound;     // pointer to sound effect to play (array of notes)
+    int sound_length;  // number of notes in the sound/array
 } Msg_Sound;
 
 void Task_Sound_Init(void);
