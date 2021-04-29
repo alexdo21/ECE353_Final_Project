@@ -22,5 +22,9 @@ extern const ColorPalette wood_palette;
 extern const ColorPalette metal_palette;
 extern const ColorPalette coin_palette;
 extern const ColorPalette red_palette;
+extern const ColorPalette blue_palette;
+extern const ColorPalette purple_palette;
+extern const ColorPalette orange_palette;
+extern const ColorPalette explosion_palette;
 
 #endif /* COLOR_PALETTES_H_ */
