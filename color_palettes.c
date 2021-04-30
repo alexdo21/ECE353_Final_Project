@@ -76,10 +76,10 @@ const ColorPalette red_palette = {
  * Color palette for levels with a blue theme
  */
 const ColorPalette blue_palette = {
-    .bg_color = 0xC75F,
-    .accent_color = 0x0010,
-    .primary_color = 0x001F,
-    .highlight_color = 0x7BDF,
+    .bg_color = 0x00CE,
+    .accent_color = 0x0350,
+    .primary_color = 0x05BC,
+    .highlight_color = 0xBF9F,
     .reflection_color = 0xFFFF
 };
 

@@ -259,7 +259,7 @@ void Task_Main_Menu(void *pvParameters) {
         while(!MKII_S1_Pressed()) {
             xQueueReceive(Queue_Light_Sensor, &ls_msg, portMAX_DELAY);
 
-            is_night = (ls_msg.current_lux < 50.0);
+            is_night = (ls_msg.smoothed_lux < 50.0);
 
             if(is_night != is_night_prev) {
                 draw_menu(is_night, level_cleared == pdTRUE, &game_msg, selected_level_text);
@@ -290,7 +290,7 @@ void Task_Main_Menu(void *pvParameters) {
             anim_count = (anim_count + 1) % 30; // loop animation every 3 seconds
             is_night_prev = is_night;
 
-            vTaskDelay(pdMS_TO_TICKS(100));
+            //vTaskDelay(pdMS_TO_TICKS(100));
         }
 
         // Start a new game with the specified level
