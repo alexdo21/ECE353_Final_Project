@@ -373,7 +373,8 @@ void lcd_draw_tile(
   uint8_t tile_width,
   uint8_t tile_height,
   image_t *image,
-  bool mirrored,
+  bool mirror_h,
+  bool mirror_v,
   uint16_t bg_color,
   uint16_t accent_color,
   uint16_t primary_color,
@@ -387,7 +388,7 @@ void lcd_draw_tile(
   x = (colx) * TILE_HEIGHT; // convert tile index to screen coordinates
   y = (coly) * TILE_WIDTH;  // convert tile index to screen coordinates
 
-  lcd_draw_tile_abs(y, x, tile_width, tile_height, image, mirrored, bg_color, accent_color, primary_color, highlight_color, reflection_color);
+  lcd_draw_tile_abs(y, x, tile_width, tile_height, image, mirror_h, mirror_v, bg_color, accent_color, primary_color, highlight_color, reflection_color);
 }
 
 /*
@@ -402,7 +403,8 @@ void lcd_draw_tile_abs(
   uint8_t tile_width,
   uint8_t tile_height,
   image_t *image,
-  bool mirrored,
+  bool mirror_h,
+  bool mirror_v,
   uint16_t bg_color,
   uint16_t accent_color,
   uint16_t primary_color,
@@ -417,7 +419,7 @@ void lcd_draw_tile_abs(
 
   for (i = 0; i < tile_height; i++) {
         for(j = 0; j < tile_width; j++) {
-            uint8_t pixel = (*image)[i][mirrored ? tile_width - j - 1 : j];
+            uint8_t pixel = (*image)[mirror_v ? tile_width - i - 1 : i][mirror_h ? tile_width - j - 1 : j];
 
             switch(pixel) {
                 case 0x0:

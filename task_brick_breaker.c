@@ -33,13 +33,13 @@ void Task_Brick_Breaker_Init(void)
 void draw_paddle(uint8_t x, uint8_t y, uint8_t length, paddle_t *paddle, ColorPalette *paddleColors) {
     int i;
     // Draw left end
-    lcd_draw_tile_abs(y, x, TILE_WIDTH, TILE_HEIGHT, paddle->img_end, false, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
+    lcd_draw_tile_abs(y, x, TILE_WIDTH, TILE_HEIGHT, paddle->img_end, false, false, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
     // Draw each body segment
     for(i = 1; i <= length; i++) {
-        lcd_draw_tile_abs(y, x+(i*TILE_WIDTH), TILE_WIDTH, TILE_HEIGHT, paddle->img_body, false, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
+        lcd_draw_tile_abs(y, x+(i*TILE_WIDTH), TILE_WIDTH, TILE_HEIGHT, paddle->img_body, false, paddle->velocity > 0, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
     }
     // Draw right end (mirrored)
-    lcd_draw_tile_abs(y, x+((i)*TILE_WIDTH), TILE_WIDTH, TILE_HEIGHT, paddle->img_end, true, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
+    lcd_draw_tile_abs(y, x+((i)*TILE_WIDTH), TILE_WIDTH, TILE_HEIGHT, paddle->img_end, true, false, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
 }
 
 /*
@@ -47,7 +47,7 @@ void draw_paddle(uint8_t x, uint8_t y, uint8_t length, paddle_t *paddle, ColorPa
  * x,y = left,top screen coordinates to draw at
  */
 void draw_ball(uint8_t x, uint8_t y, image_t *ball, level_t *level, ColorPalette *ballColors) {
-    lcd_draw_tile_abs(y, x, TILE_WIDTH, TILE_HEIGHT, ball, false, level->default_colors->bg_color, ballColors->accent_color, ballColors->primary_color, ballColors->highlight_color, ballColors->reflection_color);
+    lcd_draw_tile_abs(y, x, TILE_WIDTH, TILE_HEIGHT, ball, false, false, level->default_colors->bg_color, ballColors->accent_color, ballColors->primary_color, ballColors->highlight_color, ballColors->reflection_color);
 }
 
 /*
@@ -66,7 +66,7 @@ void draw_tile_direct_index(uint8_t i, level_t *level) {
     uint16_t reflection_color = brick_colors->reflection_color;
 
     if(brick_id) {
-        lcd_draw_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, brick.damaged ? brick.img_damaged : brick.img, false, bg_color, accent_color, primary_color, highlight_color, reflection_color);
+        lcd_draw_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, brick.damaged ? brick.img_damaged : brick.img, false, false, bg_color, accent_color, primary_color, highlight_color, reflection_color);
     } else {
         lcd_draw_bg_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, bg_color);
     }
@@ -91,7 +91,7 @@ void draw_tile(uint8_t tile_y, uint8_t tile_x, level_t *level, live_level_t *liv
     uint16_t reflection_color = brick_colors->reflection_color;
 
     if(brick_id) {
-        lcd_draw_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, live_brick.damaged ? brick.img_damaged : brick.img, false, bg_color, accent_color, primary_color, highlight_color, reflection_color);
+        lcd_draw_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, live_brick.damaged ? brick.img_damaged : brick.img, false, false, bg_color, accent_color, primary_color, highlight_color, reflection_color);
     } else {
         lcd_draw_bg_tile((uint8_t) (i / 13), i % 13, TILE_WIDTH, TILE_HEIGHT, bg_color);
     }

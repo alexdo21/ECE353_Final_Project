@@ -198,8 +198,8 @@ void draw_brick_animation(int anim_count, bool is_night) {
         //xQueueSendToBack(Queue_Sound, sound_msg, 0); // ignore sound if queue is full
     }
     if(anim_count < 20) {
-        lcd_draw_tile(2, 2, TILE_WIDTH, TILE_WIDTH, anim_count < 10 ? bricks[1].img : bricks[1].img_damaged, false, 0x0000, 0xA000, 0xF800, 0xFCD3, 0xFFFF);
-        lcd_draw_tile(2, 10, TILE_WIDTH, TILE_WIDTH, anim_count < 10 ? bricks[1].img : bricks[1].img_damaged, false, 0x0000, 0xA000, 0xF800, 0xFCD3, 0xFFFF);
+        lcd_draw_tile(2, 2, TILE_WIDTH, TILE_WIDTH, anim_count < 10 ? bricks[1].img : bricks[1].img_damaged, false, false, 0x0000, 0xA000, 0xF800, 0xFCD3, 0xFFFF);
+        lcd_draw_tile(2, 10, TILE_WIDTH, TILE_WIDTH, anim_count < 10 ? bricks[1].img : bricks[1].img_damaged, false, false, 0x0000, 0xA000, 0xF800, 0xFCD3, 0xFFFF);
     } else {
         lcd_draw_rectangle(26, 26, 10, 10, is_night ? 0x0000 : 0xFFFF);
         lcd_draw_rectangle(106, 26, 10, 10, is_night ? 0x0000 : 0xFFFF);
