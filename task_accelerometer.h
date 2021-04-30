@@ -10,8 +10,8 @@
 
 #include "main.h"
 
-#define VOLT_1P55  1924      // 0.99 /(3.3/4096)
-#define VOLT_1P75  2172      // 2.31 /(3.3/4096)
+#define VOLT_1P60  1986      // 0.99 /(3.3/4096)
+#define VOLT_1P70  2110      // 2.31 /(3.3/4096)
 
 extern TaskHandle_t Task_Accelerometer_Handle;
 extern TaskHandle_t Task_Accelerometer_Timer_Handle;

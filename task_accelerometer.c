@@ -78,10 +78,10 @@ void Task_Accelerometer_Bottom_Half(void *pvParameters)
     while (1) {
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
-        if (BOARD_X_DIR < VOLT_1P55) {
+        if (BOARD_X_DIR < VOLT_1P60) {
             dir = PADDLE_CMD_LEFT;
         }
-        else if(BOARD_X_DIR > VOLT_1P75) {
+        else if(BOARD_X_DIR > VOLT_1P70) {
             dir = PADDLE_CMD_RIGHT;
         }
         else {
