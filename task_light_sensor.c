@@ -44,7 +44,7 @@ void Task_Light_Sensor_Init(void) {
 
         xQueueSendToBack(Queue_Light_Sensor, &msg, portMAX_DELAY);
 
-        vTaskDelay(pdMS_TO_TICKS(1000)); // every 1 second
+        vTaskDelay(pdMS_TO_TICKS(100)); // every 1 second
 
     }
  }

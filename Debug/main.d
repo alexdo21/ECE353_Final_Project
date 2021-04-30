@@ -37,10 +37,13 @@ main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00
 main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/list.h
 main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/semphr.h
 main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/queue.h
-main.obj: ../ece353_staff.h
+main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/task_main_menu.h
+main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/main.h
+main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/tiles.h
+main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/levels.h
 main.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stdlib.h
+main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/color_palettes.h
 main.obj: ../task_light_sensor.h
-main.obj: ../main.h
 main.obj: ../opt3001.h
 main.obj: ../i2c.h
 main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/task_accelerometer.h
@@ -52,11 +55,6 @@ main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Projec
 main.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/math.h
 main.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/_defs.h
 main.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/machine/_limits.h
-main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/tiles.h
-main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/levels.h
-main.obj: C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stdlib.h
-main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/color_palettes.h
-main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/task_button.h
 main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/lcd.h
 main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/font.h
 main.obj: C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/paddle.h
@@ -98,10 +96,13 @@ C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/
 C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/list.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/semphr.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/Source/include/queue.h: 
-../ece353_staff.h: 
+C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/task_main_menu.h: 
+C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/main.h: 
+C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/tiles.h: 
+C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/levels.h: 
 C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stdlib.h: 
+C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/color_palettes.h: 
 ../task_light_sensor.h: 
-../main.h: 
 ../opt3001.h: 
 ../i2c.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/task_accelerometer.h: 
@@ -113,11 +114,6 @@ C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/game.h:
 C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/math.h: 
 C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/_defs.h: 
 C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/machine/_limits.h: 
-C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/tiles.h: 
-C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/levels.h: 
-C:/ti/ccs1020/ccs/tools/compiler/ti-cgt-arm_20.2.2.LTS/include/stdlib.h: 
-C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/color_palettes.h: 
-C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/task_button.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/lcd.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/font.h: 
 C:/Users/Alex\ Do/Documents/uw/ece353/353workspace/ECE353_Final_Project/paddle.h: 

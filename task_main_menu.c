@@ -249,6 +249,7 @@ void Task_Main_Menu(void *pvParameters) {
 
     bool is_night = false;
     bool is_night_prev = false;
+
     bool debounce = false;
 
     while(1) {
@@ -256,7 +257,12 @@ void Task_Main_Menu(void *pvParameters) {
 
         // Queue receive serves as a convenient debounce for the button since it's only called every ~100ms
         while(!MKII_S1_Pressed()) {
-
+            xQueueReceive(Queue_Light_Sensor, &ls_msg, portMAX_DELAY);
+            if (ls_msg.current_lux < 50.0) {
+                is_night = true;
+            } else {
+                is_night = false;
+            }
             if(is_night != is_night_prev) {
                 draw_menu(is_night, level_cleared == pdTRUE, &game_msg, selected_level_text);
             }

@@ -8,9 +8,6 @@ SHELL = cmd.exe
 CMD_SRCS += \
 ../msp432p401r.cmd 
 
-LIB_SRCS += \
-../ece353_staff.lib 
-
 C_SRCS += \
 ../color_palettes.c \
 ../font.c \
@@ -29,6 +26,7 @@ C:/Users/Alex\ Do/Documents/uw/ece353/code-FreeRTOS/FreeRTOSv202012.00/FreeRTOS/
 ../task_brick_breaker.c \
 ../task_button.c \
 ../task_light_sensor.c \
+../task_main_menu.c \
 ../task_sound.c \
 ../tiles.c 
 
@@ -50,6 +48,7 @@ C_DEPS += \
 ./task_brick_breaker.d \
 ./task_button.d \
 ./task_light_sensor.d \
+./task_main_menu.d \
 ./task_sound.d \
 ./tiles.d 
 
@@ -71,6 +70,7 @@ OBJS += \
 ./task_brick_breaker.obj \
 ./task_button.obj \
 ./task_light_sensor.obj \
+./task_main_menu.obj \
 ./task_sound.obj \
 ./tiles.obj 
 
@@ -92,6 +92,7 @@ OBJS__QUOTED += \
 "task_brick_breaker.obj" \
 "task_button.obj" \
 "task_light_sensor.obj" \
+"task_main_menu.obj" \
 "task_sound.obj" \
 "tiles.obj" 
 
@@ -113,6 +114,7 @@ C_DEPS__QUOTED += \
 "task_brick_breaker.d" \
 "task_button.d" \
 "task_light_sensor.d" \
+"task_main_menu.d" \
 "task_sound.d" \
 "tiles.d" 
 
@@ -134,6 +136,7 @@ C_SRCS__QUOTED += \
 "../task_brick_breaker.c" \
 "../task_button.c" \
 "../task_light_sensor.c" \
+"../task_main_menu.c" \
 "../task_sound.c" \
 "../tiles.c" 
 
