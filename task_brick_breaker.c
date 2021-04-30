@@ -106,8 +106,10 @@ void explode_bricks(int index, level_t *level, live_level_t *live_level, collisi
     int index_explosion = index - 14; // start at the position to the top/left of the TNT brick
     for(l = 0; l < 3; l++) {
         for(m = 0; m < 3; m++) {
-            level->level_data[index_explosion] = 0;
-            live_level->bricks_remaining -= 1;
+            if(level->level_data[index_explosion] != 0) {
+                level->level_data[index_explosion] = 0;
+                live_level->bricks_remaining -= 1;
+            }
             index_explosion += 1;
         }
         index_explosion += 10; // jump to left column in explosion radius in next row
@@ -120,7 +122,7 @@ void explode_bricks(int index, level_t *level, live_level_t *live_level, collisi
     vTaskDelay(pdMS_TO_TICKS(200));
     lcd_draw_big_tile(collision->tile_y-1, collision->tile_x-1, 30, 30, &big_explosion, false, level->default_colors->bg_color, explosion_palette.accent_color, explosion_palette.primary_color, explosion_palette.highlight_color, explosion_palette.reflection_color);
     vTaskDelay(pdMS_TO_TICKS(800));
-    lcd_draw_bg_tile(3, 5, 30, 30, level->default_colors->bg_color);
+    lcd_draw_bg_tile(collision->tile_y-1, collision->tile_x-1, 30, 30, level->default_colors->bg_color);
 }
 
 
@@ -128,141 +130,139 @@ void Task_Brick_Breaker(void *pvParameters)
 {
     while(1) {
 
-        bool game_over = false;
+    bool game_over = false;
 
-        uint8_t x = 65 - 20;
-        uint8_t y = 118;
+    uint8_t x = 65 - 20;
+    uint8_t y = 118;
 
-        const uint8_t LCD_BOUNDARY_LEFT = 0;
-        const uint8_t LCD_BOUNDARY_RIGHT = 90;
+    const uint8_t LCD_BOUNDARY_LEFT = 0;
+    const uint8_t LCD_BOUNDARY_RIGHT = 90;
 
-        Game_Msg_t game_msg;
+    Game_Msg_t game_msg;
 
-        xQueueReceive(Queue_Game_Start, &game_msg, portMAX_DELAY);
+    xQueueReceive(Queue_Game_Start, &game_msg, portMAX_DELAY);
 
-        level_t level = levels[game_msg.level];
-        ColorPalette *default_colors = level.default_colors;
-        live_level_t live_level;
-        level_live_copy(&level, &live_level);
-        draw_level(&level);
+    level_t level = levels[game_msg.level];
+    ColorPalette *default_colors = level.default_colors;
+    live_level_t live_level;
+    level_live_copy(&level, &live_level);
+    draw_level(&level);
 
-        // paddle
-        paddle_t paddle = paddles[0];
-        draw_paddle(paddle.x, paddle.y, paddle.length, &paddle, &red_palette);
+    // paddle
+    paddle_t paddle = paddles[0];
+    draw_paddle(paddle.x, paddle.y, paddle.length, &paddle, &red_palette);
 
-        // ball
-        ball_t ball = balls[0];
-        draw_ball(ball.ball_x, ball.ball_y, &ball, &level, &metal_palette);
+    // ball
+    ball_t ball = balls[0];
+    draw_ball(ball.ball_x, ball.ball_y, &ball, &level, &metal_palette);
 
-        // sound
-        Msg_Sound sound_msg = {.sound = &coin_sound[0], .sound_length = 2};
-        //xQueueSendToBack(Queue_Sound, &sound_msg, 0);
+    // sound
+    Msg_Sound sound_msg = {.sound = &coin_sound[0], .sound_length = 2};
+    //xQueueSendToBack(Queue_Sound, &sound_msg, 0);
 
-        // wait for button to start game
-        //BUTTON_MSG_t btn_msg;
-        //xQueueReceive(Queue_Button, &btn_msg, portMAX_DELAY); // start game
-        update_ball_velocity(&ball, NULL);
+    // wait for button to start game
+    //BUTTON_MSG_t btn_msg;
+    //xQueueReceive(Queue_Button, &btn_msg, portMAX_DELAY); // start game
+    update_ball_velocity(&ball, NULL);
 
-        PADDLE_MSG_t paddle_msg;
+    PADDLE_MSG_t paddle_msg;
 
-        while(!game_over) {
+    while(!game_over) {
 
-            collision_t collision;
+        collision_t collision;
 
-            paddle_msg.cmd = PADDLE_CMD_CENTER;
-            xQueueReceive(Queue_Paddle, &paddle_msg, 0);
+        paddle_msg.cmd = PADDLE_CMD_CENTER;
+        xQueueReceive(Queue_Paddle, &paddle_msg, 0);
 
-            if (paddle_msg.cmd == PADDLE_CMD_LEFT) {
-                if (paddle.x - 1 >= LCD_BOUNDARY_LEFT) {
-                    paddle.x -= 1;
-                    paddle.velocity = clamp(paddle.velocity - 1, -5, 5); // increase paddle velocity in negative direction until max speed reached
-                }
+        if (paddle_msg.cmd == PADDLE_CMD_LEFT) {
+            if (paddle.x - 1 >= LCD_BOUNDARY_LEFT) {
+                paddle.x -= 1;
+                paddle.velocity = clamp(paddle.velocity - 1, -5, 5); // increase paddle velocity in negative direction until max speed reached
             }
-            else if (paddle_msg.cmd == PADDLE_CMD_RIGHT) {
-                if (paddle.x + 1 <= LCD_BOUNDARY_RIGHT) {
-                    paddle.x += 1;
-                    paddle.velocity = clamp(paddle.velocity + 1, -5, 5); // increase paddle velocity in positive direction until max speed reached
-                }
-            }
-
-            // Update paddle position on screen
-            draw_paddle(paddle.x, paddle.y, paddle.length, &paddle, default_colors);
-
-            update_ball_position(&ball);
-            draw_ball(ball.ball_x, ball.ball_y, ball.img, &level, &metal_palette);
-
-            calcCollision_paddle(&ball, &paddle, &collision);
-            if(collision.is_collision) {
-                update_ball_velocity(&ball, &collision);
-            }
-
-            // Determine if there was a collision with a brick or wall
-            calcCollision(ball.ball_x, ball.ball_y, ball.ball_vel_x, ball.ball_vel_y, &level, &collision);
-
-            if(collision.is_collision) {
-                // if collision was with a brick (not wall)
-                if(collision.is_brick) {
-                    int index = collision.tile_y * 13 + collision.tile_x;
-                    live_level.tile_state[index].damaged = true;
-                    live_level.tile_state[index].durability -= 1;
-
-                    sound_msg = tile_sounds[live_level.tile_state[index].base_tile->sfx_index];
-                    xQueueSendToBack(Queue_Sound, &sound_msg, 0); // ignore sound if queue is full
-
-                    if(live_level.tile_state[index].durability == 0) {
-                        // brick was broken
-                        level.level_data[index] = 0;
-                        live_level.bricks_remaining -= 1;
-
-                        // check brick powerups
-                        Powerup powerup = live_level.tile_state[index].base_tile->powerup;
-
-                        //if(powerup != TNT) {
-
-                        //}
-
-                        switch(powerup) {
-                            case COIN:
-                                break;
-                            case TNT:
-                                explode_bricks(index, &level, &live_level, &collision);
-                                break;
-                        }
-                    }
-                    // redraw the tile (either damaged or gone)
-                    draw_tile(collision.tile_y, collision.tile_x, &level, &live_level);
-
-                    // Certain blocks can break without affecting the ball trajectory (coins, etc...)
-                    if(live_level.tile_state[index].base_tile->collision_enabled) {
-                        // update ball velocity
-                        update_ball_velocity(&ball, &collision);
-                    }
-                } else {
-                    //wall collision
-
-                    if(collision.is_bottom) {
-                        // you lose
-                        //update_ball_velocity(&ball, &collision);
-                        game_msg.result = LOSE;
-                        game_over = true;
-                        xQueueSendToBack(Queue_Game_Result, &game_msg, portMAX_DELAY);
-                        //vTaskSuspend(Task_Brick_Breaker_Handle);
-                    } else {
-                        // update ball velocity
-                        update_ball_velocity(&ball, &collision);
-                    }
-                }
-            }
-
-            if(live_level.bricks_remaining == 0) {
-                // winner
-                game_msg.result = WIN;
-                game_over = true;
-                xQueueSendToBack(Queue_Game_Result, &game_msg, portMAX_DELAY);
-            }
-
-            // Delay speed
-            vTaskDelay(pdMS_TO_TICKS(20));
         }
+        else if (paddle_msg.cmd == PADDLE_CMD_RIGHT) {
+            if (paddle.x + 1 <= LCD_BOUNDARY_RIGHT) {
+                paddle.x += 1;
+                paddle.velocity = clamp(paddle.velocity + 1, -5, 5); // increase paddle velocity in positive direction until max speed reached
+            }
+        }
+
+        // Update paddle position on screen
+        draw_paddle(paddle.x, paddle.y, paddle.length, &paddle, default_colors);
+
+        update_ball_position(&ball);
+        draw_ball(ball.ball_x, ball.ball_y, ball.img, &level, &metal_palette);
+
+        calcCollision_paddle(&ball, &paddle, &collision);
+        if(collision.is_collision) {
+            update_ball_velocity(&ball, &collision);
+        }
+
+        // Determine if there was a collision with a brick or wall
+        calcCollision(ball.ball_x, ball.ball_y, ball.ball_vel_x, ball.ball_vel_y, &level, &collision);
+
+        if(collision.is_collision) {
+            // if collision was with a brick (not wall)
+            if(collision.is_brick) {
+                int index = collision.tile_y * 13 + collision.tile_x;
+                live_level.tile_state[index].damaged = true;
+                live_level.tile_state[index].durability -= 1;
+
+                // Play brick hit sound effect
+                sound_msg = tile_sounds[live_level.tile_state[index].base_tile->sfx_index];
+                xQueueSendToBack(Queue_Sound, &sound_msg, 0); // ignore sound if queue is full
+
+                // Check if brick was broken
+                if(live_level.tile_state[index].durability == 0) {
+
+                    level.level_data[index] = 0;
+                    live_level.bricks_remaining -= 1;
+
+                    // check brick powerups
+                    Powerup powerup = live_level.tile_state[index].base_tile->powerup;
+
+                    switch(powerup) {
+                        case COIN:
+                            break;
+                        case TNT:
+                            explode_bricks(index, &level, &live_level, &collision);
+                            break;
+                    }
+                }
+                // redraw the tile (either damaged or gone)
+                draw_tile(collision.tile_y, collision.tile_x, &level, &live_level);
+
+                // Certain blocks can break without affecting the ball trajectory (coins, etc...)
+                if(live_level.tile_state[index].base_tile->collision_enabled) {
+                    // update ball velocity
+                    update_ball_velocity(&ball, &collision);
+                    // update ball position
+                }
+            } else {
+                //wall collision
+
+                if(collision.is_bottom) {
+                    // you lose
+                    game_msg.result = LOSE;
+                    game_over = true;
+                    xQueueSendToBack(Queue_Game_Result, &game_msg, portMAX_DELAY); // return to main menu
+                } else {
+                    // update ball velocity
+                    update_ball_velocity(&ball, &collision);
+                    // update ball position
+                }
+            }
+        }
+
+        if(live_level.bricks_remaining == 0) {
+            // winner
+            game_msg.result = WIN;
+            game_over = true;
+            xQueueSendToBack(Queue_Game_Result, &game_msg, portMAX_DELAY); // return to main menu
+        }
+
+        // Delay speed
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
     }
 }

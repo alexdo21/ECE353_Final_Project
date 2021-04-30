@@ -552,8 +552,8 @@ void lcd_draw_bg_tile(
   uint8_t x;
   uint8_t y;
 
-  x = (colx) * tile_height;
-  y = (coly) * tile_width;
+  x = (colx) * TILE_HEIGHT;
+  y = (coly) * TILE_WIDTH;
 
   Crystalfontz128x128_SetDrawFrame(x+1, y+1, x+tile_height, y+tile_width);
   HAL_LCD_writeCommand(CM_RAMWR);

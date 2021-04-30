@@ -94,61 +94,68 @@ void calcCollision(uint8_t ball_x, uint8_t ball_y, int8_t ball_vel_x, int8_t bal
     collision->is_brick = false;
     collision->is_bottom = false;
 
-    if(ball_vel_x < 0) {
-        // Check the tile to the left of the ball for a collision
-        int8_t tile_x = (int8_t)(ball_x/10.0) - 1;
-        int8_t tile_y = roundf(ball_y/10.0);
-
-        if(is_wall(ball_x) || is_brick(ball_x, level->level_data[tile_y * 13 + tile_x])) {
-            collision->is_collision = true;
-            collision->is_brick = !is_wall(ball_x);
-            collision->tile_x = tile_x;
-            collision->tile_y = tile_y;
-            collision->new_ball_vel_x = -ball_vel_x;
-            collision->new_ball_vel_y = ball_vel_y;
-        }
-    } else {
-        // Check the tile to the right of the ball for a collision
-        int8_t tile_x = (ball_x+TILE_WIDTH)/10.0;
-        int8_t tile_y = roundf(ball_y/10.0);
-
-        if(is_wall(ball_x) || is_brick(ball_x, level->level_data[tile_y * 13 + tile_x])) {
-            collision->is_collision = true;
-            collision->is_brick = !is_wall(ball_x);
-            collision->tile_x = tile_x;
-            collision->tile_y = tile_y;
-            collision->new_ball_vel_x = -ball_vel_x;
-            collision->new_ball_vel_y = ball_vel_y;
-        }
+    // Check wall collisions first
+    if(is_wall(ball_x)) {
+        collision->is_collision = true;
+        collision->is_brick = false;
+        collision->new_ball_vel_x = -ball_vel_x;
+        collision->new_ball_vel_y = ball_vel_y;
+        return;
+    } else if(is_wall(ball_y)) {
+        collision->is_collision = true;
+        collision->is_brick = false;
+        collision->is_bottom = ball_y == 120; // indicate bottom wall was hit = game lost
+        collision->new_ball_vel_x = ball_vel_x;
+        collision->new_ball_vel_y = -ball_vel_y;
+        return;
     }
 
-    if (ball_vel_y < 0) {
-        // Check the tile above the ball for a collision
-        int8_t tile_x = roundf(ball_x/10.0);
-        int8_t tile_y = (int8_t)(ball_y/10.0) - 1;
+    // Check brick collisions next
+    // Get tiles the 4 corners of the ball overlaps with
+    uint8_t tile_x_tl = (ball_x)/10;
+    uint8_t tile_y_tl = (ball_y)/10;
 
-        if(is_wall(ball_y) || is_brick(ball_y, level->level_data[tile_y * 13 + tile_x])) {
-            collision->is_collision = true;
-            collision->is_brick = !is_wall(ball_y);
-            collision->tile_x = tile_x;
-            collision->tile_y = tile_y;
-            collision->new_ball_vel_x = ball_vel_x;
-            collision->new_ball_vel_y = -ball_vel_y;
-        }
-    } else {
-        // Check the tile below the ball for a collision
-        int8_t tile_x = roundf(ball_x/10.0);
-        int8_t tile_y = (ball_y+TILE_HEIGHT)/10.0;
+    uint8_t tile_x_bl = (ball_x)/10;
+    uint8_t tile_y_bl = (ball_y+TILE_HEIGHT)/10;
 
-        if(is_wall(ball_y) || is_brick(ball_y, level->level_data[tile_y * 13 + tile_x])) {
-            bool wall = is_wall(ball_y);
-            collision->is_collision = true;
-            collision->is_brick = !wall;
-            collision->is_bottom = wall; // indicate bottom wall was hit = game lost
-            collision->tile_x = tile_x;
-            collision->tile_y = tile_y;
-            collision->new_ball_vel_x = ball_vel_x;
-            collision->new_ball_vel_y = -ball_vel_y;
-        }
+    uint8_t tile_x_tr = (ball_x+TILE_WIDTH)/10;
+    uint8_t tile_y_tr = (ball_y)/10;
+
+    uint8_t tile_x_br = (ball_x+TILE_WIDTH)/10;
+    uint8_t tile_y_br = (ball_y+TILE_HEIGHT)/10;
+
+    // Check if any of those overlapping tiles are bricks
+    if(level->level_data[tile_y_tl * 13 + tile_x_tl]) {
+        // Collision with tile in upper left corner
+        collision->is_collision = true;
+        collision->is_brick = true;
+        collision->tile_x = tile_x_tl;
+        collision->tile_y = tile_y_tl;
+        collision->new_ball_vel_x = ball_x % 10 == 9 ? -ball_vel_x : ball_vel_x; // right side collision
+        collision->new_ball_vel_y = ball_y % 10 == 9 ? -ball_vel_y : ball_vel_y; // bottom side collision
+    } else if(level->level_data[tile_y_bl * 13 + tile_x_bl]) {
+        // Collision with tile in lower left corner
+        collision->is_collision = true;
+        collision->is_brick = true;
+        collision->tile_x = tile_x_bl;
+        collision->tile_y = tile_y_bl;
+        collision->new_ball_vel_x = ball_x % 10 == 9 ? -ball_vel_x : ball_vel_x; // right side collision
+        collision->new_ball_vel_y = ball_y % 10 == 1 ? -ball_vel_y : ball_vel_y; // top side collision
+    } else if(level->level_data[tile_y_tr * 13 + tile_x_tr]) {
+        // Collision with tile in upper right corner
+        collision->is_collision = true;
+        collision->is_brick = true;
+        collision->tile_x = tile_x_tr;
+        collision->tile_y = tile_y_tr;
+        collision->new_ball_vel_x = ball_x % 10 == 1 ? -ball_vel_x : ball_vel_x; // left side collision
+        collision->new_ball_vel_y = ball_y % 10 == 9 ? -ball_vel_y : ball_vel_y; // bottom side collision
+    } else if(level->level_data[tile_y_br * 13 + tile_x_br]) {
+        // Collision with tile in lower right corner
+        collision->is_collision = true;
+        collision->is_brick = true;
+        collision->tile_x = tile_x_br;
+        collision->tile_y = tile_y_br;
+        collision->new_ball_vel_x = ball_x % 10 == 1 ? -ball_vel_x : ball_vel_x; // left side collision
+        collision->new_ball_vel_y = ball_y % 10 == 1 ? -ball_vel_y : ball_vel_y; // top side collision
     }
 }

@@ -49,6 +49,7 @@
  *  ======== main ========
  */
 int main(void)
+
 {
     WDT_A->CTL = WDT_A_CTL_PW | WDT_A_CTL_HOLD;     // stop watchdog timer
 
@@ -59,6 +60,9 @@ int main(void)
     Task_Brick_Breaker_Init();
 
     __enable_irq();
+
+
+
 
     xTaskCreate(
         Task_Brick_Breaker,
@@ -76,6 +80,7 @@ int main(void)
        5,
        &Task_Main_Menu_Handle
    );
+
     xTaskCreate(
         Task_Light_Sensor,
         "Task_Light_Sensor",
@@ -84,6 +89,7 @@ int main(void)
         2,
         &Task_Light_Sensor_Handle
     );
+
     xTaskCreate
     (   Task_Accelerometer_Timer,
         "Task_Accelerometer_Timer",
@@ -92,6 +98,7 @@ int main(void)
         4,
         &Task_Accelerometer_Timer_Handle
     );
+
     xTaskCreate
     (   Task_Accelerometer_Bottom_Half,
         "Task_Accelerometer",
@@ -100,6 +107,7 @@ int main(void)
         4,
         &Task_Accelerometer_Handle
     );
+
     xTaskCreate(
         Task_Sound,
         "Task_Sound",

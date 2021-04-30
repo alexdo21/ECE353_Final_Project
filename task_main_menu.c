@@ -170,7 +170,7 @@ void draw_level_thumbnail(level_t *level, bool is_night) {
  */
 void draw_menu(bool is_night, bool level_cleared, Game_Msg_t *game_msg, char *selected_level_text) {
     // Draw background
-    lcd_draw_rectangle(64, 64, 130, 130, is_night ? 0x0000 : 0xFFFF);
+    lcd_draw_rectangle(65, 66, 130, 130, is_night ? 0x0000 : 0xFFFF);
     // Draw title
     lcd_draw_text("BRICK", 46, 20, is_night ? 0xFFFF : 0x0000, is_night ? 0x0000 : 0xFFFF, 0);   //   BRICK
     lcd_draw_text("BREAKER", 38, 36, is_night ? 0xFFFF : 0x0000, is_night ? 0x0000 : 0xFFFF, 0); //  BREAKER
@@ -179,7 +179,7 @@ void draw_menu(bool is_night, bool level_cleared, Game_Msg_t *game_msg, char *se
     lcd_draw_rectangle(30, 117, 82, 10, is_night ? 0x0000 : 0xFFFF); // clear level name
     lcd_draw_text(levels[game_msg->level].level_name, 10, 112, is_night ? 0xFFFF : 0x0000, is_night ? 0x0000 : 0xFFFF, 0); // print level name
     lcd_draw_text(selected_level_text, 60, 98, is_night ? 0xFFFF : 0x0000, is_night ? 0x0000 : 0xFFFF, 0); // print level number
-    //draw_level_thumbnail(&levels[game_msg->level], is_night); // draw preview of level
+    draw_level_thumbnail(&levels[game_msg->level], is_night); // draw preview of level
 
     // Draw game result
     if(level_cleared) {
@@ -187,12 +187,12 @@ void draw_menu(bool is_night, bool level_cleared, Game_Msg_t *game_msg, char *se
     }
 
     // Draw indicator arrows
-    //draw_arrow_indicators(is_night, game_msg->level != 0, game_msg->level != LEVEL_COUNT - 1, false);
+    draw_arrow_indicators(is_night, game_msg->level != 0, game_msg->level != LEVEL_COUNT - 1, false);
 }
 
-void draw_brick_animation(int anim_count, bool is_night, Msg_Sound *sound_msg) {
+void draw_brick_animation(int anim_count, bool is_night) {
     if(anim_count != 0 && anim_count % 10 == 0) {
-        xQueueSendToBack(Queue_Sound, sound_msg, 0); // ignore sound if queue is full
+        //xQueueSendToBack(Queue_Sound, sound_msg, 0); // ignore sound if queue is full
     }
     if(anim_count < 20) {
         lcd_draw_tile(2, 2, TILE_WIDTH, TILE_WIDTH, anim_count < 10 ? bricks[1].img : bricks[1].img_damaged, false, 0x0000, 0xA000, 0xF800, 0xFCD3, 0xFFFF);
@@ -258,11 +258,9 @@ void Task_Main_Menu(void *pvParameters) {
         // Queue receive serves as a convenient debounce for the button since it's only called every ~100ms
         while(!MKII_S1_Pressed()) {
             xQueueReceive(Queue_Light_Sensor, &ls_msg, portMAX_DELAY);
-            if (ls_msg.current_lux < 50.0) {
-                is_night = true;
-            } else {
-                is_night = false;
-            }
+
+            is_night = (ls_msg.current_lux < 50.0);
+
             if(is_night != is_night_prev) {
                 draw_menu(is_night, level_cleared == pdTRUE, &game_msg, selected_level_text);
             }
@@ -277,17 +275,17 @@ void Task_Main_Menu(void *pvParameters) {
                     lcd_draw_rectangle(30, 117, 82, 10, is_night ? 0x0000 : 0xFFFF); // clear level name
                     lcd_draw_text(levels[game_msg.level].level_name, 10, 112, is_night ? 0xFFFF : 0x0000, is_night ? 0x0000 : 0xFFFF, 0); // update level name
                     lcd_draw_text(selected_level_text, 60, 98, is_night ? 0xFFFF : 0x0000, is_night ? 0x0000 : 0xFFFF, 0); // update level number
-                    //draw_level_thumbnail(&levels[game_msg.level], is_night); // update preview of level
+                    draw_level_thumbnail(&levels[game_msg.level], is_night); // update preview of level
 
                     // Animate down arrow
-                    //draw_arrow_indicators(is_night, game_msg.level != 0, game_msg.level != LEVEL_COUNT - 1, true);
+                    draw_arrow_indicators(is_night, game_msg.level != 0, game_msg.level != LEVEL_COUNT - 1, true);
                 }
             } else if(debounce) {
                 debounce = false;
-                //draw_arrow_indicators(is_night, game_msg.level != 0, game_msg.level != LEVEL_COUNT - 1, false);
+                draw_arrow_indicators(is_night, game_msg.level != 0, game_msg.level != LEVEL_COUNT - 1, false);
             }
 
-            //draw_brick_animation(anim_count, is_night, &sound_msg);
+            draw_brick_animation(anim_count, is_night);
 
             anim_count = (anim_count + 1) % 30; // loop animation every 3 seconds
             is_night_prev = is_night;
