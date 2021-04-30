@@ -53,7 +53,20 @@ Note_t explosion_sound[] =
 /*
  * List of the possible sound effects that a tile can use
  */
-Note_t *tile_sounds[] = {&brick_sound[0], &coin_sound[0], &explosion_sound[0]};
+Msg_Sound tile_sounds[] = {
+    {
+         .sound = &brick_sound[0],
+         .sound_length = 1
+    },
+    {
+         .sound = &coin_sound[0],
+         .sound_length = 2
+    },
+    {
+         .sound =  &explosion_sound[0],
+         .sound_length = 3
+    },
+};
 
 
 /*

@@ -55,26 +55,37 @@ int main(void)
     Task_Light_Sensor_Init();
     Task_Accelerometer_Init();
     Task_Sound_Init();
-    Task_Button_Init();
+    Task_Main_Menu_Init();
     Task_Brick_Breaker_Init();
 
     __enable_irq();
+
+
+
 
     xTaskCreate(
         Task_Brick_Breaker,
         "Task_Brick_Breaker",
         configMINIMAL_STACK_SIZE,
         NULL,
-        2,
+        4,
         &Task_Brick_Breaker_Handle
     );
+    xTaskCreate(
+       Task_Main_Menu,
+       "Task_Main_Menu",
+       configMINIMAL_STACK_SIZE,
+       NULL,
+       5,
+       &Task_Main_Menu_Handle
+   );
 
     xTaskCreate(
         Task_Light_Sensor,
         "Task_Light_Sensor",
         configMINIMAL_STACK_SIZE,
         NULL,
-        3,
+        2,
         &Task_Light_Sensor_Handle
     );
 
@@ -83,7 +94,7 @@ int main(void)
         "Task_Accelerometer_Timer",
         configMINIMAL_STACK_SIZE,
         NULL,
-        2,
+        4,
         &Task_Accelerometer_Timer_Handle
     );
 
@@ -92,7 +103,7 @@ int main(void)
         "Task_Accelerometer",
         configMINIMAL_STACK_SIZE,
         NULL,
-        3,
+        4,
         &Task_Accelerometer_Handle
     );
 
@@ -101,17 +112,8 @@ int main(void)
         "Task_Sound",
         configMINIMAL_STACK_SIZE,
         NULL,
-        3,
+        4,
         &Task_Sound_Handle
-    );
-
-    xTaskCreate(
-        Task_Button,
-        "Task_Button",
-        configMINIMAL_STACK_SIZE,
-        NULL,
-        2,
-        &Task_Button_Handle
     );
 
     /* Start the FreeRTOS scheduler */

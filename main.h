@@ -23,12 +23,12 @@
 #include <semphr.h>
 
 /* ECE353 Includes */
-#include "ece353_staff.h"
+#include <task_main_menu.h>
 #include "task_light_sensor.h"
 #include <task_accelerometer.h>
 #include <task_sound.h>
 #include <task_brick_breaker.h>
-#include <task_button.h>
+
 
 #include <i2c.h>
 #include <lcd.h>

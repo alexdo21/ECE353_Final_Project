@@ -46,7 +46,7 @@ bool is_brick(uint8_t x, uint8_t block_id) {
  * Returns true if the coordinate collides with a wall
  */
 bool is_wall(uint8_t x) {
-    return x == 0 || x == 130;
+    return x == 0 || x == 120;
 }
 
 void update_ball_velocity(ball_t *ball, collision_t *collision)
@@ -54,25 +54,37 @@ void update_ball_velocity(ball_t *ball, collision_t *collision)
     // game start
     if (collision == NULL) {
         // initial ball movement
-        ball->vel_x = 10;
-        ball->vel_y = 10;
+        ball->ball_vel_x = -1;
+        ball->ball_vel_y = -1;
     }
     // brick
     else if (collision->is_brick) {
         // TODO adjust ball velocity when brick collision
-        ball->vel_x = collision->new_ball_vel_x;
-        ball->vel_y = collision->new_ball_vel_y;
-    }
-    else if (collision->is_paddle) {
-        // TODO adjust ball velocity when brick collision
-        ball->vel_x = collision->new_ball_vel_x;
-        ball->vel_y = collision->new_ball_vel_y;
+        ball->ball_vel_x = collision->new_ball_vel_x;
+        ball->ball_vel_y = collision->new_ball_vel_y;
     }
     // wall
     else {
         // TODO adjust ball velocity when wall collision
-        ball->vel_x = collision->new_ball_vel_x;
-        ball->vel_y = collision->new_ball_vel_y;
+        ball->ball_vel_x = collision->new_ball_vel_x;
+        ball->ball_vel_y = collision->new_ball_vel_y;
+    }
+}
+
+void update_ball_position(ball_t *ball) {
+    ball->ball_x += ball->ball_vel_x;
+    ball->ball_y += ball->ball_vel_y;
+}
+
+void calcCollision_paddle(ball_t *ball, paddle_t *paddle, collision_t *collision) {
+    collision->is_collision = false;
+    collision->is_brick = false;
+    collision->is_bottom = false;
+    if(ball->ball_y + 10 == paddle->y && paddle->x <= ball->ball_x && ball->ball_x <= (paddle->x + 10*(paddle->length + 2))) {
+        collision->is_collision = true;
+        collision->tile_x = ball->ball_x /10;
+        collision->tile_y = paddle->y /10;
+        collision->new_ball_vel_y = -ball->ball_vel_y;
     }
 }
 

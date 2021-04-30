@@ -62,7 +62,15 @@ typedef struct{
     uint32_t period;
     measure_time_t time;
     bool delay;
-}Note_t;
+} Note_t;
+
+/*
+ * Represents a sound for the task to play
+ */
+typedef struct {
+    Note_t *sound;     // pointer to sound effect to play (array of notes)
+    int sound_length;  // number of notes in the sound/array
+} Msg_Sound;
 
 /*
  * Sound Effects
@@ -70,8 +78,7 @@ typedef struct{
 extern Note_t brick_sound[];
 extern Note_t coin_sound[];
 extern Note_t explosion_sound[];
-
-extern Note_t *tile_sounds[];
+extern Msg_Sound tile_sounds[];
 
 void ece353_MKII_BUZR_Init(bool en_primary);
 

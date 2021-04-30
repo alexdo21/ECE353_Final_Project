@@ -278,7 +278,8 @@ const tile_t bricks[] = {
          .collision_enabled = false,
          .damaged = false,
          .durability = 0,
-         .powerup = NONE
+         .powerup = NONE,
+         .sfx_index = 0
     },
     { // Basic brick
          .img = &brick_basic,
@@ -286,7 +287,8 @@ const tile_t bricks[] = {
          .collision_enabled = true,
          .damaged = false,
          .durability = 2,
-         .powerup = NONE
+         .powerup = NONE,
+         .sfx_index = 0
     },
     { // Decorated brick
          .img = &brick_decorated_0,
@@ -294,7 +296,8 @@ const tile_t bricks[] = {
          .collision_enabled = true,
          .damaged = false,
          .durability = 2,
-         .powerup = NONE
+         .powerup = NONE,
+         .sfx_index = 0
     },
     { // Reinforced brick
          .img = &brick_decorated_1,
@@ -302,7 +305,8 @@ const tile_t bricks[] = {
          .collision_enabled = true,
          .damaged = false,
          .durability = 3,
-         .powerup = NONE
+         .powerup = NONE,
+         .sfx_index = 0
     },
     { // Wire fence
          .img = &brick_wires,
@@ -310,7 +314,8 @@ const tile_t bricks[] = {
          .collision_enabled = true,
          .damaged = false,
          .durability = 1,
-         .powerup = NONE
+         .powerup = NONE,
+         .sfx_index = 0
     },
     { // Explosive TNT barrel
          .img = &brick_tnt,
@@ -318,7 +323,8 @@ const tile_t bricks[] = {
          .collision_enabled = true,
          .damaged = false,
          .durability = 1,
-         .powerup = TNT
+         .powerup = TNT,
+         .sfx_index = 2
     },
     { // Coin
          .img = &coin,
@@ -326,7 +332,8 @@ const tile_t bricks[] = {
          .collision_enabled = false,
          .damaged = false,
          .durability = 1,
-         .powerup = COIN
+         .powerup = COIN,
+         .sfx_index = 1
     }
 };
 
@@ -345,10 +352,10 @@ const ball_t balls[] = {
     {
 		// Default ball
          .img = &ball_0,
-         .x = 60,
-         .y = 110,
-         .vel_x = 0,
-         .vel_y = 0
+         .ball_x = 70,
+         .ball_y = 100,
+         .ball_vel_x = 0,
+         .ball_vel_y = 0
     }
 };
 

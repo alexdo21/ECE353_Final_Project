@@ -7,8 +7,6 @@
 
 #include <task_brick_breaker.h>
 
-#define LCD_BOUNDARY_LEFT  0
-#define LCD_BOUNDARY_RIGHT  90
 #define PADDLE_QUEUE_LEN  2
 
 TaskHandle_t Task_Brick_Breaker_Handle;
@@ -22,6 +20,11 @@ void Task_Brick_Breaker_Init(void)
     Crystalfontz128x128_Init();
 }
 
+/*
+ * Draws the paddle at x,y screen coordinates with the specified paddle images and colors
+ * x,y = left,top screen coordinates to draw at
+ * length = number of tiles wide the paddle is (tile == 10px)
+ */
 void draw_paddle(uint8_t x, uint8_t y, uint8_t length, paddle_t *paddle, ColorPalette *paddleColors) {
     int i;
     lcd_draw_tile_abs(y, x, TILE_WIDTH, TILE_HEIGHT, paddle->img_end, false, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
@@ -31,10 +34,18 @@ void draw_paddle(uint8_t x, uint8_t y, uint8_t length, paddle_t *paddle, ColorPa
     lcd_draw_tile_abs(y, x+((i)*TILE_WIDTH), TILE_WIDTH, TILE_HEIGHT, paddle->img_end, true, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
 }
 
-void draw_ball(uint8_t x, uint8_t y, ball_t *ball, ColorPalette *ballColors) {
-    lcd_draw_tile_abs(y, x, TILE_WIDTH, TILE_HEIGHT, ball->img, false, ballColors->bg_color, ballColors->accent_color, ballColors->primary_color, ballColors->highlight_color, ballColors->reflection_color);
+/*
+ * Draws the ball at x,y screen coordinates with the specified ball image and colors
+ * x,y = left,top screen coordinates to draw at
+ */
+void draw_ball(uint8_t x, uint8_t y, image_t *ball, level_t *level, ColorPalette *ballColors) {
+    lcd_draw_tile_abs(y, x, TILE_WIDTH, TILE_HEIGHT, ball, false, level->default_colors->bg_color, ballColors->accent_color, ballColors->primary_color, ballColors->highlight_color, ballColors->reflection_color);
 }
 
+/*
+ * Draws the brick at the specified direct index (converted to row major order rather than [row][col]) of a static level
+ * Uses color information specified by the level
+ */
 void draw_tile_direct_index(uint8_t i, level_t *level) {
     uint8_t brick_id = level->level_data[i];
     tile_t brick = bricks[brick_id];
@@ -53,6 +64,11 @@ void draw_tile_direct_index(uint8_t i, level_t *level) {
     }
 }
 
+/*
+ * Draws the brick at the specified tile coordinates of a static or live level
+ * Uses color information specified by the level
+ * Supports live tile data!!!
+ */
 void draw_tile(uint8_t tile_y, uint8_t tile_x, level_t *level, live_level_t *live_level) {
     int i = tile_y * 13 + tile_x;
     uint8_t brick_id = level->level_data[i];
@@ -73,6 +89,10 @@ void draw_tile(uint8_t tile_y, uint8_t tile_x, level_t *level, live_level_t *liv
     }
 }
 
+/*
+ * Draws all bricks in a static level to the screen
+ * Done once at the beginning of a game
+ */
 void draw_level(level_t *level) {
     int i;
     for(i = 0; i < 169; i++) {
@@ -80,11 +100,48 @@ void draw_level(level_t *level) {
     }
 }
 
+void explode_bricks(int index, level_t *level, live_level_t *live_level, collision_t *collision) {
+    int l,m;
+    // Destroy all the bricks around the explosion
+    int index_explosion = index - 14; // start at the position to the top/left of the TNT brick
+    for(l = 0; l < 3; l++) {
+        for(m = 0; m < 3; m++) {
+            level->level_data[index_explosion] = 0;
+            live_level->bricks_remaining -= 1;
+            index_explosion += 1;
+        }
+        index_explosion += 10; // jump to left column in explosion radius in next row
+    }
+    // explode bricks
+    //lcd_draw_tile(collision->tile_y, collision->tile_x, 10, 10, &small_explosion, false, level->default_colors->bg_color, explosion_palette.accent_color, explosion_palette.primary_color, explosion_palette.highlight_color, explosion_palette.reflection_color);
+    lcd_draw_big_tile(collision->tile_y-1, collision->tile_x-1, 30, 30, &big_explosion, false, level->default_colors->bg_color, explosion_palette.accent_color, explosion_palette.primary_color, explosion_palette.highlight_color, explosion_palette.reflection_color);
+    vTaskDelay(pdMS_TO_TICKS(200));
+    lcd_draw_big_tile(collision->tile_y-1, collision->tile_x-1, 30, 30, &big_explosion, true, level->default_colors->bg_color, explosion_palette.accent_color, explosion_palette.primary_color, explosion_palette.highlight_color, explosion_palette.reflection_color);
+    vTaskDelay(pdMS_TO_TICKS(200));
+    lcd_draw_big_tile(collision->tile_y-1, collision->tile_x-1, 30, 30, &big_explosion, false, level->default_colors->bg_color, explosion_palette.accent_color, explosion_palette.primary_color, explosion_palette.highlight_color, explosion_palette.reflection_color);
+    vTaskDelay(pdMS_TO_TICKS(800));
+    lcd_draw_bg_tile(3, 5, 30, 30, level->default_colors->bg_color);
+}
+
 
 void Task_Brick_Breaker(void *pvParameters)
 {
-    // level
-    level_t level = levels[0];
+    while(1) {
+
+    bool game_over = false;
+
+    uint8_t x = 65 - 20;
+    uint8_t y = 118;
+
+    const uint8_t LCD_BOUNDARY_LEFT = 0;
+    const uint8_t LCD_BOUNDARY_RIGHT = 90;
+
+    Game_Msg_t game_msg;
+
+    xQueueReceive(Queue_Game_Start, &game_msg, portMAX_DELAY);
+
+    level_t level = levels[game_msg.level];
+    ColorPalette *default_colors = level.default_colors;
     live_level_t live_level;
     level_live_copy(&level, &live_level);
     draw_level(&level);
@@ -95,20 +152,25 @@ void Task_Brick_Breaker(void *pvParameters)
 
     // ball
     ball_t ball = balls[0];
-    draw_ball(ball.x, ball.y, &ball, &metal_palette);
+    draw_ball(ball.ball_x, ball.ball_y, &ball, &level, &metal_palette);
 
     // sound
     Msg_Sound sound_msg = {.sound = &coin_sound[0], .sound_length = 2};
     //xQueueSendToBack(Queue_Sound, &sound_msg, 0);
 
     // wait for button to start game
-    BUTTON_MSG_t btn_msg;
-    xQueueReceive(Queue_Button, &btn_msg, portMAX_DELAY); // start game
+    //BUTTON_MSG_t btn_msg;
+    //xQueueReceive(Queue_Button, &btn_msg, portMAX_DELAY); // start game
     update_ball_velocity(&ball, NULL);
 
     PADDLE_MSG_t paddle_msg;
-    while(1) {
-        xQueueReceive(Queue_Paddle, &paddle_msg, portMAX_DELAY);
+
+    while(!game_over) {
+
+        collision_t collision;
+
+        paddle_msg.cmd = PADDLE_CMD_CENTER;
+        xQueueReceive(Queue_Paddle, &paddle_msg, 0);
 
         if (paddle_msg.cmd == PADDLE_CMD_LEFT) {
             if (paddle.x - 1 >= LCD_BOUNDARY_LEFT) {
@@ -123,11 +185,24 @@ void Task_Brick_Breaker(void *pvParameters)
             }
         }
 
+        // Update paddle position on screen
+        draw_paddle(paddle.x, paddle.y, paddle.length, &paddle, default_colors);
 
-        collision_t collision;
+        update_ball_position(&ball);
+        draw_ball(ball.ball_x, ball.ball_y, ball.img, &level, &metal_palette);
+
+        calcCollision_paddle(&ball, &paddle, &collision);
+        if(collision.is_collision) {
+            update_ball_velocity(&ball, &collision);
+        }
+
+
+
+
+
 
         // Determine if there was a collision with a brick or wall
-        calcCollision(10, 30, -5, -5, &level, &collision);
+        calcCollision(ball.ball_x, ball.ball_y, ball.ball_vel_x, ball.ball_vel_y, &level, &collision);
 
         if(collision.is_collision) {
             // if collision was with a brick (not wall)
@@ -136,9 +211,28 @@ void Task_Brick_Breaker(void *pvParameters)
                 live_level.tile_state[index].damaged = true;
                 live_level.tile_state[index].durability -= 1;
 
+                sound_msg = tile_sounds[live_level.tile_state[index].base_tile->sfx_index];
+                xQueueSendToBack(Queue_Sound, &sound_msg, 0); // ignore sound if queue is full
+
                 if(live_level.tile_state[index].durability == 0) {
                     // brick was broken
                     level.level_data[index] = 0;
+                    live_level.bricks_remaining -= 1;
+
+                    // check brick powerups
+                    Powerup powerup = live_level.tile_state[index].base_tile->powerup;
+
+                    //if(powerup != TNT) {
+
+                    //}
+
+                    switch(powerup) {
+                        case COIN:
+                            break;
+                        case TNT:
+                            explode_bricks(index, &level, &live_level, &collision);
+                            break;
+                    }
                 }
                 // redraw the tile (either damaged or gone)
                 draw_tile(collision.tile_y, collision.tile_x, &level, &live_level);
@@ -149,11 +243,16 @@ void Task_Brick_Breaker(void *pvParameters)
                     update_ball_velocity(&ball, &collision);
                     // update ball position
                 }
-
-            //wall collision
             } else {
+                //wall collision
+
                 if(collision.is_bottom) {
                     // you lose
+                    //update_ball_velocity(&ball, &collision);
+                    game_msg.result = LOSE;
+                    game_over = true;
+                    xQueueSendToBack(Queue_Game_Result, &game_msg, portMAX_DELAY);
+                    //vTaskSuspend(Task_Brick_Breaker_Handle);
                 } else {
                     // update ball velocity
                     update_ball_velocity(&ball, &collision);
@@ -166,11 +265,8 @@ void Task_Brick_Breaker(void *pvParameters)
             // winner
         }
 
-        // Update paddle position on screen
-        draw_paddle(paddle.x, paddle.y, paddle.length, &paddles[0], &red_palette);
-
         // Delay speed
-        //vTaskDelay(pdMS_TO_TICKS(5));
+        vTaskDelay(pdMS_TO_TICKS(20));
     }
-
+    }
 }

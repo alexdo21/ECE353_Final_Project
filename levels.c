@@ -55,7 +55,7 @@
 
  */
 /*
- * Tile map for level 1
+ * Tile map for level 0 (tutorial)
  */
 uint8_t level0_data[LEVEL_SIZE] = {
    0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -74,7 +74,7 @@ uint8_t level0_data[LEVEL_SIZE] = {
 };
 
 /*
- * Tile map for level 2
+ * Tile map for level 1
  */
 uint8_t level1_data[LEVEL_SIZE] = {
    0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -93,9 +93,28 @@ uint8_t level1_data[LEVEL_SIZE] = {
 };
 
 /*
- * Tile map for level 3
+ * Tile map for level 2
  */
 uint8_t level2_data[LEVEL_SIZE] = {
+   0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,1,1,0,2,2,0,3,3,0,4,4,0,
+   0,1,1,0,2,2,0,3,3,0,4,4,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,5,0,6,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,
+   0,0,0,0,0,0,0,0,0,0,0,0,0,
+};
+
+/*
+ * Tile map for level 3
+ */
+uint8_t level3_data[LEVEL_SIZE] = {
    0,0,0,0,0,0,0,0,0,0,0,0,0,
    0,1,1,0,2,2,0,3,3,0,4,4,0,
    0,1,1,0,2,2,0,3,3,0,4,4,0,
@@ -121,7 +140,7 @@ live_tile_t live_level_data[LEVEL_SIZE];
 const level_t levels[] = {
     {
         .level_data = &level0_data[0],
-        .brick_count = 13,
+        .brick_count = 15,
         .level_name = "TUTORIAL",
         .default_colors = &red_palette,
         .custom_colors = {NULL, NULL, NULL, NULL, &metal_palette, &wood_palette, &coin_palette}
@@ -141,7 +160,7 @@ const level_t levels[] = {
         .custom_colors = {NULL, NULL, NULL, NULL, &metal_palette, &wood_palette, &coin_palette}
     },
     {
-        .level_data = &level2_data[0],
+        .level_data = &level3_data[0],
         .brick_count = 18,
         .level_name = "HARD",
         .default_colors = &orange_palette,
