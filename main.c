@@ -33,15 +33,6 @@
 /*
  *  ======== main_freertos.c ========
  */
-//#include "msp.h"
-//#include "msp432p401r.h"
-//#include <stdint.h>
-//#include <stdio.h>
-//#include "main.h"
-//
-///* RTOS header files */
-//#include <FreeRTOS.h>
-//#include <task.h>
 
 #include "main.h"
 
@@ -60,8 +51,6 @@ int main(void)
     Task_Brick_Breaker_Init();
 
     __enable_irq();
-
-
 
 
     xTaskCreate(

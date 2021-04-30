@@ -12,6 +12,7 @@
 #include "i2c.h"
 #include <stdint.h>
 #include <stdbool.h>
+#include "math.h"
 
 // 
 #define OPT3001_SLAVE_ADDRESS 0x44 // ADDR -> GND

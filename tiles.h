@@ -57,10 +57,10 @@ typedef struct {
 typedef struct {
     image_t *img_body;  // bitmap for paddle body
     image_t *img_end;   // bitmap for paddle left end (mirrored for right end)
-    uint8_t x;
-    uint8_t y;
-    uint8_t length;
-    int8_t velocity;
+    uint8_t x;          // current x screen position for the paddle
+    uint8_t y;          // current y screen position for the paddle
+    uint8_t length;     // current length of the paddle body in tiles
+    int8_t velocity;    // current velocity of the paddle (x direction)
 } paddle_t;
 
 /*

@@ -190,6 +190,9 @@ void draw_menu(bool is_night, bool level_cleared, Game_Msg_t *game_msg, char *se
     draw_arrow_indicators(is_night, game_msg->level != 0, game_msg->level != LEVEL_COUNT - 1, false);
 }
 
+/*
+ * Draws animated bricks to the left and right of the title
+ */
 void draw_brick_animation(int anim_count, bool is_night) {
     if(anim_count != 0 && anim_count % 10 == 0) {
         //xQueueSendToBack(Queue_Sound, sound_msg, 0); // ignore sound if queue is full
@@ -203,6 +206,9 @@ void draw_brick_animation(int anim_count, bool is_night) {
     }
 }
 
+/*
+ * Draws animated arrows to indicate scrolling through levels
+ */
 void draw_arrow_indicators(bool is_night, bool up, bool down, bool animate) {
     if(up) {
         lcd_draw_image(82, 104, arrowWidthPixels, arrowHeightPixels, &upBitmap, is_night ? 0xFFFF : 0x0000, is_night ? 0x0000 : 0xFFFF);
@@ -217,6 +223,9 @@ void draw_arrow_indicators(bool is_night, bool up, bool down, bool animate) {
 }
 
 
+/*
+ * Initialize the button and LCD hardware and communication queues required for the main menu task
+ */
 void Task_Main_Menu_Init(void)
 {
     Queue_Game_Start = xQueueCreate(GAME_QUEUE_LENGTH,sizeof(Game_Msg_t));
@@ -228,7 +237,9 @@ void Task_Main_Menu_Init(void)
     Crystalfontz128x128_Init();
 }
 
-
+/*
+ * Runs the main menu for the brick breaker game
+ */
 void Task_Main_Menu(void *pvParameters) {
 
     char selected_level_text[2]; // char + \0 char

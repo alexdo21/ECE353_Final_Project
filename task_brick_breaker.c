@@ -8,10 +8,15 @@
 #include <task_brick_breaker.h>
 
 #define PADDLE_QUEUE_LEN  2
+#define LCD_BOUNDARY_LEFT 0
+#define LCD_BOUNDARY_RIGHT 90
 
 TaskHandle_t Task_Brick_Breaker_Handle;
 QueueHandle_t Queue_Paddle;
 
+/*
+ * Initialize the hardware and communication queue needed for the brick breaker main task
+ */
 void Task_Brick_Breaker_Init(void)
 {
     Queue_Paddle = xQueueCreate(PADDLE_QUEUE_LEN,sizeof(PADDLE_MSG_t));
@@ -27,10 +32,13 @@ void Task_Brick_Breaker_Init(void)
  */
 void draw_paddle(uint8_t x, uint8_t y, uint8_t length, paddle_t *paddle, ColorPalette *paddleColors) {
     int i;
+    // Draw left end
     lcd_draw_tile_abs(y, x, TILE_WIDTH, TILE_HEIGHT, paddle->img_end, false, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
+    // Draw each body segment
     for(i = 1; i <= length; i++) {
         lcd_draw_tile_abs(y, x+(i*TILE_WIDTH), TILE_WIDTH, TILE_HEIGHT, paddle->img_body, false, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
     }
+    // Draw right end (mirrored)
     lcd_draw_tile_abs(y, x+((i)*TILE_WIDTH), TILE_WIDTH, TILE_HEIGHT, paddle->img_end, true, paddleColors->bg_color, paddleColors->accent_color, paddleColors->primary_color, paddleColors->highlight_color, paddleColors->reflection_color);
 }
 
@@ -100,6 +108,14 @@ void draw_level(level_t *level) {
     }
 }
 
+/*
+ * Explodes all the bricks in a 1x1 tile radius around the tile index in the level
+ * Ex) + is the exploding brick, - are the exploded tiles around the brick
+ * ---
+ * -+-
+ * ---
+ * Also plays an explosion animation
+ */
 void explode_bricks(int index, level_t *level, live_level_t *live_level, collision_t *collision) {
     int l,m;
     // Destroy all the bricks around the explosion
@@ -107,8 +123,8 @@ void explode_bricks(int index, level_t *level, live_level_t *live_level, collisi
     for(l = 0; l < 3; l++) {
         for(m = 0; m < 3; m++) {
             if(level->level_data[index_explosion] != 0) {
-                level->level_data[index_explosion] = 0;
-                live_level->bricks_remaining -= 1;
+                level->level_data[index_explosion] = 0; // destroy non background bricks
+                level->brick_count -= 1;
             }
             index_explosion += 1;
         }
@@ -126,53 +142,47 @@ void explode_bricks(int index, level_t *level, live_level_t *live_level, collisi
 }
 
 
+/*
+ * Main Brick Breaker task that runs the specified level and controls all the game behavior
+ * Receives level from main menu task, and returns to main menu task with the outcome of the game
+ */
 void Task_Brick_Breaker(void *pvParameters)
 {
+    // Keep running levels from the main menu forever
     while(1) {
 
     bool game_over = false;
 
-    uint8_t x = 65 - 20;
-    uint8_t y = 118;
-
-    const uint8_t LCD_BOUNDARY_LEFT = 0;
-    const uint8_t LCD_BOUNDARY_RIGHT = 90;
-
+    // Wait for level to be received from main menu
     Game_Msg_t game_msg;
-
     xQueueReceive(Queue_Game_Start, &game_msg, portMAX_DELAY);
 
+    // Load the level and create the live level instance to track brick state
     level_t level = levels[game_msg.level];
     ColorPalette *default_colors = level.default_colors;
     live_level_t live_level;
     level_live_copy(&level, &live_level);
     draw_level(&level);
 
-    // paddle
+    // Create the paddle
+    PADDLE_MSG_t paddle_msg;
     paddle_t paddle = paddles[0];
     draw_paddle(paddle.x, paddle.y, paddle.length, &paddle, &red_palette);
 
-    // ball
+    // Create the ball
     ball_t ball = balls[0];
+    update_ball_velocity(&ball, NULL);
     draw_ball(ball.ball_x, ball.ball_y, &ball, &level, &metal_palette);
 
-    // sound
-    Msg_Sound sound_msg = {.sound = &coin_sound[0], .sound_length = 2};
-    //xQueueSendToBack(Queue_Sound, &sound_msg, 0);
-
-    // wait for button to start game
-    //BUTTON_MSG_t btn_msg;
-    //xQueueReceive(Queue_Button, &btn_msg, portMAX_DELAY); // start game
-    update_ball_velocity(&ball, NULL);
-
-    PADDLE_MSG_t paddle_msg;
+    // Initialize the sound
+    Msg_Sound sound_msg = {.sound = &brick_sound[0], .sound_length = 2};
 
     while(!game_over) {
 
         collision_t collision;
 
         paddle_msg.cmd = PADDLE_CMD_CENTER;
-        xQueueReceive(Queue_Paddle, &paddle_msg, 0);
+        xQueueReceive(Queue_Paddle, &paddle_msg, 0); // don't block waiting for new paddle position (game will freeze when paddle not moving if delay = portMAX_DELAY)
 
         if (paddle_msg.cmd == PADDLE_CMD_LEFT) {
             if (paddle.x - 1 >= LCD_BOUNDARY_LEFT) {
@@ -190,15 +200,17 @@ void Task_Brick_Breaker(void *pvParameters)
         // Update paddle position on screen
         draw_paddle(paddle.x, paddle.y, paddle.length, &paddle, default_colors);
 
+        // Update ball position on screen
         update_ball_position(&ball);
         draw_ball(ball.ball_x, ball.ball_y, ball.img, &level, &metal_palette);
 
+        // Detect collision with paddle and update ball velocity
         calcCollision_paddle(&ball, &paddle, &collision);
         if(collision.is_collision) {
             update_ball_velocity(&ball, &collision);
         }
 
-        // Determine if there was a collision with a brick or wall
+        // Detect if there was a collision with a brick or wall
         calcCollision(ball.ball_x, ball.ball_y, ball.ball_vel_x, ball.ball_vel_y, &level, &collision);
 
         if(collision.is_collision) {
@@ -216,7 +228,7 @@ void Task_Brick_Breaker(void *pvParameters)
                 if(live_level.tile_state[index].durability == 0) {
 
                     level.level_data[index] = 0;
-                    live_level.bricks_remaining -= 1;
+                    level.brick_count -= 1;
 
                     // check brick powerups
                     Powerup powerup = live_level.tile_state[index].base_tile->powerup;
@@ -240,7 +252,6 @@ void Task_Brick_Breaker(void *pvParameters)
                 }
             } else {
                 //wall collision
-
                 if(collision.is_bottom) {
                     // you lose
                     game_msg.result = LOSE;
@@ -254,14 +265,15 @@ void Task_Brick_Breaker(void *pvParameters)
             }
         }
 
-        if(live_level.bricks_remaining == 0) {
+        // Check win condition = all bricks broken
+        if(level.brick_count <= 0) {
             // winner
             game_msg.result = WIN;
             game_over = true;
             xQueueSendToBack(Queue_Game_Result, &game_msg, portMAX_DELAY); // return to main menu
         }
 
-        // Delay speed
+        // Set game tick speed (lower delay = faster movement)
         vTaskDelay(pdMS_TO_TICKS(10));
     }
     }

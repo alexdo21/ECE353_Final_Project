@@ -25,7 +25,7 @@
  */
 typedef struct {
     uint8_t *level_data;                  // pointer to 1d array (actually represents a 2d array in row major order) that contains the block data for the level
-    const uint8_t brick_count;            // number of bricks in the level that must be broken to win
+    uint8_t brick_count;            // number of bricks in the level that must be broken to win
     const char *level_name;               // human readable name for the level
     const ColorPalette *default_colors;   // default color palette for the level
     const ColorPalette *custom_colors[7]; // override color palette for certain blocks, each array index corresponds to brick id (array index in tile array)

@@ -15,9 +15,12 @@
 extern TaskHandle_t Task_Light_Sensor_Handle;
 extern QueueHandle_t Queue_Light_Sensor;
 
+/*
+ * Represents a light sensor reading
+ */
 typedef struct {
-    float current_lux;
-    float smoothed_lux;
+    float current_lux;  // current light sensor reading in lux units
+    float smoothed_lux; // light sensor reading in lux smoothed by ema function (denoise)
 } Msg_Light_Sensor;
 
 void Task_Light_Sensor_Init(void);

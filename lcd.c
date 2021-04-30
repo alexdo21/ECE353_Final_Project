@@ -450,7 +450,7 @@ void lcd_draw_tile_abs(
 }
 
 /*
- * Draws a tile at the specified tile coordinates with the specified color palette
+ * Draws a big 30x30 tile at the specified tile coordinates with the specified color palette
  * IMAGE IS DRAWN IN FULL RGB565
  * x,y are the left,top of the image
  * image is mirrored across vertical axis if mirrored = true
@@ -479,7 +479,7 @@ void lcd_draw_big_tile(
 }
 
 /*
- * Draws a tile at the specified screen coordinates with the specified color palette
+ * Draws a big 30x30 tile at the specified screen coordinates with the specified color palette
  * IMAGE IS DRAWN IN FULL RGB565
  * x,y are the left,top of the image
  * image is mirrored across vertical axis if mirrored = true
@@ -591,7 +591,7 @@ void lcd_draw_text(char *string, uint8_t x, uint8_t y, uint16_t fColor, uint16_t
 
         for(j = 0; j < 10; j++)
         {
-              data = fci.width == 0 ? 0x00 : microsoftSansSerif_8ptBitmaps[fci.offset + j]; // load bitmap data for row in char bitmap, injecting space for any missing characters
+              data = fci.width == 0 ? 0x00 : microsoftSansSerif_8ptBitmaps[fci.offset + j]; // load bitmap data for row in char bitmap, using space for any missing characters
               for(k = 0; k < 8; k++)
               {
                   if ( data & 0x80)

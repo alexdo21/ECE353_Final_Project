@@ -6,7 +6,7 @@
  */
 
 #include "opt3001.h"
-#include "math.h"
+
 
 /******************************************************************************
  * Initialize the opt3001 ambient light sensor on the MKII.  This function assumes

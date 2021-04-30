@@ -8,6 +8,11 @@
 #include <game.h>
 
 /*
+ * game.c contains functions useful for determining brick breaker game behavior like
+ * collision detection, ball movement, ball velocity calculation, etc...
+ */
+
+/*
  * Returns the minimum of two integers
  */
 int min(int val1, int val2) {
@@ -49,6 +54,10 @@ bool is_wall(uint8_t x) {
     return x == 0 || x == 120;
 }
 
+/*
+ * Updates the ball's velocity after a collision
+ * Also sets the ball's initial velocity
+ */
 void update_ball_velocity(ball_t *ball, collision_t *collision)
 {
     // game start
@@ -71,15 +80,22 @@ void update_ball_velocity(ball_t *ball, collision_t *collision)
     }
 }
 
+/*
+ * Updates the ball's position based on its velocity every game 'tick'
+ */
 void update_ball_position(ball_t *ball) {
     ball->ball_x += ball->ball_vel_x;
     ball->ball_y += ball->ball_vel_y;
 }
 
+/*
+ * Determines if there was a collision between the ball and paddle
+ */
 void calcCollision_paddle(ball_t *ball, paddle_t *paddle, collision_t *collision) {
     collision->is_collision = false;
     collision->is_brick = false;
     collision->is_bottom = false;
+    // Check ball touching top side of the paddle between the two end coordinates of the paddle
     if(ball->ball_y + 10 == paddle->y && paddle->x <= ball->ball_x && ball->ball_x <= (paddle->x + 10*(paddle->length + 2))) {
         collision->is_collision = true;
         collision->tile_x = ball->ball_x /10;
@@ -88,6 +104,12 @@ void calcCollision_paddle(ball_t *ball, paddle_t *paddle, collision_t *collision
     }
 }
 
+/*
+ * Determines if there was a collision between the ball and wall or brick
+ * if there was a collision, detects which brick/wall tile the collision was with
+ * and which side of the brick/wall the collision was on so the function can also set the new
+ * ball velocity by reflecting it on the axis of collision
+ */
 void calcCollision(uint8_t ball_x, uint8_t ball_y, int8_t ball_vel_x, int8_t ball_vel_y, level_t *level, collision_t *collision) {
 
     collision->is_collision = false;
